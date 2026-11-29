@@ -6,6 +6,8 @@ StockBridge is a low-friction stock ledger and a safe redistribution network for
 
 *10Alytics Global Hackathon 2026 · Health track · SDG 12 (Responsible Consumption and Production)*
 
+**Live demo:** https://stockbridge-production-78725adc.up.railway.app · **Pitch deck:** [PDF](docs/StockBridge_pitch_deck.pdf) · **Demo video:** [MP4](docs/StockBridge_demo.mp4) · **Analysis:** [notebook](notebooks/stockbridge_analysis.ipynb)
+
 ![Network command](docs/screenshots/01-network.png)
 
 ---
@@ -120,7 +122,17 @@ docker build -t stockbridge .
 docker run -p 8000:8000 -e OPENROUTER_API_KEY=... stockbridge
 ```
 
-**Render (free tier):** connect the repository. `render.yaml` defines the service. Set `OPENROUTER_API_KEY` in the dashboard. The SQLite database is ephemeral on the free tier and re-seeds itself on start. Set `DATABASE_URL` to a Postgres instance for persistence.
+**Railway (how the live demo is deployed):**
+
+```bash
+railway init --name stockbridge
+railway add --service stockbridge
+railway variables --service stockbridge --set "OPENROUTER_API_KEY=..." --set "RESET_TOKEN=..."
+railway up --service stockbridge     # builds the Dockerfile
+railway domain --service stockbridge
+```
+
+**Render (alternative):** connect the repository. `render.yaml` defines the service. Set `OPENROUTER_API_KEY` in the dashboard. The SQLite database is ephemeral on the free tier and re-seeds itself on start. Set `DATABASE_URL` to a Postgres instance for persistence.
 
 ## Tests
 
