@@ -33,9 +33,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tick, setTick] = useState(0);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [match, openMatch] = useState<MatchReq>(null);
-  const [page, setPage] = useState(() => {
-    try { return localStorage.getItem("stockbridge.page") || "network"; } catch { return "network"; }
-  });
+  const fromHash = () => window.location.hash.replace(/^#\/?/, "") || "home";
+  const [page, setPage] = useState(fromHash);
+  useEffect(() => {
+    const on = () => { setPage(fromHash()); window.scrollTo(0, 0); };
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
 
   const toast = useCallback((text: string, err = false) => {
     setMsg({ text, err });
@@ -43,8 +47,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
   const refresh = useCallback(() => setTick((t) => t + 1), []);
   const go = useCallback((p: string) => {
+    window.location.hash = p === "home" ? "" : p;
     setPage(p);
-    try { localStorage.setItem("stockbridge.page", p); } catch { /* ignore */ }
+    window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => { api<Meta>("/api/meta").then(setMeta).catch(() => toast("Backend not reachable", true)); }, [toast]);

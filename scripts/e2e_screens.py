@@ -37,6 +37,11 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" and "tile" not in m.text else None)
     page.goto(BASE)
+    page.wait_for_selector(".hero")
+    page.wait_for_timeout(800)
+    page.screenshot(path=str(OUT / "00-home.png"), full_page=True)
+    print("shot 00-home")
+    page.locator("button", has_text="Try the live demo").click()
     page.wait_for_selector(".kpi")
     page.wait_for_timeout(2500)  # map tiles
     shot(page, "01-network")

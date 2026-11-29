@@ -6,7 +6,9 @@ StockBridge is a low-friction stock ledger and a safe redistribution network for
 
 *10Alytics Global Hackathon 2026 · Health track · SDG 12 (Responsible Consumption and Production)*
 
-**Live demo:** https://stockbridge-production-78725adc.up.railway.app · **Pitch deck:** [PDF](docs/StockBridge_pitch_deck.pdf) · **Demo video:** [MP4](docs/StockBridge_demo.mp4) · **Analysis:** [notebook](notebooks/stockbridge_analysis.ipynb)
+**Live demo:** https://stockbridge-production-78725adc.up.railway.app · **Pitch deck:** [PDF](docs/StockBridge_pitch_deck.pdf) · **Demo video (2:00):** [MP4](docs/StockBridge_demo.mp4) · **Analysis:** [notebook](notebooks/stockbridge_analysis.ipynb)
+
+![Homepage](docs/screenshots/00-home.png)
 
 ![Overview](docs/screenshots/01-network.png)
 
@@ -70,7 +72,7 @@ We replayed the same 12-facility network for 90 days with identical demand, supp
 
 ## Demo story (3 minutes)
 
-1. **Overview → What to do now.** Surulere Maternity has under 3 days of oxytocin left, and resupply is 7 days away.
+1. **Homepage → Try the live demo → Overview → What to do now.** Surulere Maternity has under 3 days of oxytocin left, and resupply is 7 days away.
 2. **Review match.** Yaba Mainland is the best match: 24 minutes away, cold chain on both ends, and a batch that would otherwise **expire unused**. Open "9 facilities ruled out" to see each reason: no cold storage, needs its own stock, counted 20 days ago, too far for a cold-chain run, or a lapsed pharmacy licence.
 3. **Request → Yaba pharmacist verifies and approves → stock reserved → cold box confirmed → dispatched.**
 4. **Go offline**, confirm receipt on the device, then reconnect. It syncs exactly once, and both ledgers reconcile.
