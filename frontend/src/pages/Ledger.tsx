@@ -25,7 +25,7 @@ export default function Ledger() {
     <>
       <div className="grid g2">
         <div className="card">
-          <div className="card-h"><h2>Conservation proof</h2><span className={"pill " + (v.ok ? "ok" : "critical")}>{v.ok ? "Ledger balanced" : "Integrity error"}</span></div>
+          <div className="card-h"><h2>Nothing appears or vanishes</h2><span className={"pill " + (v.ok ? "ok" : "critical")}>{v.ok ? "Ledger balanced" : "Integrity error"}</span></div>
           <div className="card-b col small">
             <div>Stock is never edited, only moved. Every event is a set of postings between buckets that sums to zero for each batch, so units can't appear or vanish. Corrections are reversal events.</div>
             <div className="row wrap" style={{ gap: 24 }}>
@@ -37,7 +37,7 @@ export default function Ledger() {
           </div>
         </div>
         <div className="card">
-          <div className="card-h"><h2>Where every unit is</h2><span className="sub">network-wide bucket totals · sum = {v.network_sum}</span></div>
+          <div className="card-h"><h2>Where every unit is right now</h2><span className="sub">network-wide bucket totals · sum = {v.network_sum}</span></div>
           <table className="t small"><tbody>
             {Object.entries(v.bucket_totals).sort((a: any, b: any) => a[1] - b[1]).map(([k, n]: any) => (
               <tr key={k}><td className="mono">{k}</td><td className="muted">{BUCKET_HELP[k]}</td><td className="num mono">{fmt(n)}</td></tr>
@@ -45,7 +45,9 @@ export default function Ledger() {
           </tbody></table>
         </div>
       </div>
-      <div className="grid g2">
+      <details className="card fold">
+        <summary>Raw ledger events and audit log</summary>
+      <div className="grid g2" style={{ padding: 16 }}>
         <div className="card">
           <div className="card-h"><h2>Latest ledger events</h2><span className="sub">{who.role === "coordinator" ? "whole network" : who.facility || ""}</span></div>
           <div style={{ maxHeight: 460, overflow: "auto" }}>
@@ -71,6 +73,7 @@ export default function Ledger() {
           </div>
         </div>
       </div>
+      </details>
     </>
   );
 }

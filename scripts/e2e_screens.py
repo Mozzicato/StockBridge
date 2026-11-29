@@ -45,6 +45,8 @@ with sync_playwright() as p:
     page.locator(".opp", has_text="Oxytocin").first.locator("button").click()
     page.wait_for_selector(".cand.best")
     shot(page, "02-match")
+    page.locator(".cand.best details summary").click()
+    page.locator(".rejlist summary").click()
     page.locator(".drawer").evaluate("e => e.scrollTo(0, e.scrollHeight)")
     shot(page, "03-match-rejected")
     page.locator(".cand.best button.primary").click()
@@ -70,11 +72,11 @@ with sync_playwright() as p:
     page.wait_for_timeout(2500)
     shot(page, "06-transfer-completed")
 
-    nav(page, "My store")
+    nav(page, "My stock")
     page.locator("tr.click", has_text="Oxytocin").click()
     shot(page, "07-store")
 
-    nav(page, "Capture")
+    nav(page, "Quick update")
     page.locator(".chip", has_text="Gave labour ward").click()
     page.wait_for_selector(".draft", timeout=60000)
     shot(page, "08-capture-whatsapp")
@@ -82,15 +84,16 @@ with sync_playwright() as p:
     nav(page, "Impact")
     page.wait_for_selector(".big", timeout=60000)
     shot(page, "09-impact")
+    page.locator("details.fold summary").first.click()
     page.mouse.wheel(0, 900)
     shot(page, "10-impact-tradeoff")
 
     act_as(page, "coord")
-    nav(page, "Ledger")
+    nav(page, "Audit")
     shot(page, "11-ledger")
 
     page.set_viewport_size({"width": 390, "height": 844})
-    nav(page, "Network")
+    nav(page, "Overview")
     shot(page, "12-mobile")
     b.close()
 

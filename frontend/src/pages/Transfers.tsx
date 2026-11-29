@@ -43,10 +43,10 @@ function Card({ t }: { t: any }) {
     <div className="card">
       <div className="card-h">
         <span className="mono b">{t.id}</span>
-        {t.reason === "expiry_rescue" ? <span className="pill ok">Expiry rescue</span> : <span className="pill info">Shortage cover</span>}
+        {t.reason === "expiry_rescue" ? <span className="pill ok">Saves expiring stock</span> : <span className="pill info">Covers a shortage</span>}
         {t.cold_chain && <span className="pill info">Cold chain</span>}
         <span className="sub">{t.resource}</span>
-        <span className="right small muted">match {t.match_score} · ~{t.travel_min} min</span>
+        <span className="right small muted">~{t.travel_min} min away</span>
       </div>
       <div className="card-b col" style={{ gap: 12 }}>
         <div className="flow" style={{ fontSize: 14 }}><b>{t.from_name}</b><span className="arrow">→</span><b>{t.to_name}</b>
@@ -83,8 +83,8 @@ function Card({ t }: { t: any }) {
             ~<b>{imp.stockout_days_avoided}</b> stockout days avoided · emergency purchase avoided {ngn(imp.procurement_avoided_ngn || 0)}
           </div>
         )}
-        {t.allocations?.length > 0 && <div className="tiny muted mono">Batches: {t.allocations.map((a: any) => `${a.batch_no} ×${a.qty} (exp ${a.expiry_date})`).join(", ")}</div>}
-        <details><summary className="small muted" style={{ cursor: "pointer" }}>History ({t.history.length})</summary>
+        <details><summary className="small muted" style={{ cursor: "pointer" }}>Batches and history</summary>
+          {t.allocations?.length > 0 && <div className="tiny muted mono" style={{ padding: "4px 0" }}>Batches: {t.allocations.map((a: any) => `${a.batch_no} ×${a.qty} (exp ${a.expiry_date})`).join(", ")}</div>}
           {t.history.map((h: any, i: number) => <div key={i} className="small" style={{ padding: "3px 0" }}>
             <span className="mono tiny muted">{h.at.replace("T", " ").slice(0, 16)}</span> <b>{h.status}</b> · {h.actor} {h.note && <span className="muted">· {h.note}</span>}</div>)}
         </details>

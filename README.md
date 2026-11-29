@@ -8,7 +8,7 @@ StockBridge is a low-friction stock ledger and a safe redistribution network for
 
 **Live demo:** https://stockbridge-production-78725adc.up.railway.app · **Pitch deck:** [PDF](docs/StockBridge_pitch_deck.pdf) · **Demo video:** [MP4](docs/StockBridge_demo.mp4) · **Analysis:** [notebook](notebooks/stockbridge_analysis.ipynb)
 
-![Network command](docs/screenshots/01-network.png)
+![Overview](docs/screenshots/01-network.png)
 
 ---
 
@@ -70,13 +70,13 @@ We replayed the same 12-facility network for 90 days with identical demand, supp
 
 ## Demo story (3 minutes)
 
-1. **Network → Recommended actions.** Surulere Maternity has under 3 days of oxytocin left, and resupply is 7 days away.
-2. **Review match.** Yaba Mainland is the best match: 24 minutes away, cold chain on both ends, and a batch that would otherwise **expire unused**. Nine other facilities are rejected, each with its reason: no cold storage, needs its own stock, counted 20 days ago, too far for a cold-chain run, or a lapsed pharmacy licence.
+1. **Overview → What to do now.** Surulere Maternity has under 3 days of oxytocin left, and resupply is 7 days away.
+2. **Review match.** Yaba Mainland is the best match: 24 minutes away, cold chain on both ends, and a batch that would otherwise **expire unused**. Open "9 facilities ruled out" to see each reason: no cold storage, needs its own stock, counted 20 days ago, too far for a cold-chain run, or a lapsed pharmacy licence.
 3. **Request → Yaba pharmacist verifies and approves → stock reserved → cold box confirmed → dispatched.**
 4. **Go offline**, confirm receipt on the device, then reconnect. It syncs exactly once, and both ledgers reconcile.
-5. **Capture.** Send *"Gave labour ward 20 oxy amp this morning. OPD ask for malaria test kit 10 but we no get."* Or tap the **sample bin card photo**: the AI extracts 6 entries and flags the card's 20-unit balance error.
+5. **Quick update.** Send *"Gave labour ward 20 oxy amp this morning. OPD ask for malaria test kit 10 but we no get."* Or tap the **sample bin card photo**: the AI extracts 6 entries and flags the card's 20-unit balance error.
 6. **Malaria rapid diagnostic tests.** No facility can safely spare them, so StockBridge escalates one consolidated order instead of five emergency buys. (RDT stockouts in more than half of facilities in five states are documented.) Pethidine, a controlled medicine, is never matched at all.
-7. **Impact** and **Ledger** pages: the 90-day replay, and proof that all 15,000+ events balance to zero.
+7. **Impact** and **Audit** pages: the 90-day replay, and proof that all 15,000+ events balance to zero.
 
 Use the **Acting as** menu to switch between storekeeper, pharmacist, logistics rider and network coordinator. Permissions change accordingly.
 

@@ -7,18 +7,12 @@ import { Empty } from "../ui";
 const BASE = "#9aa39f";
 const SB = "#0b6e5a";
 
-function Compare({ label, base, sb, money, lowerBetter = true }: { label: string; base: number; sb: number; money?: boolean; lowerBetter?: boolean }) {
-  const pct = base ? Math.round((100 * (base - sb)) / base) : 0;
-  const good = lowerBetter ? sb <= base : sb >= base;
-  const f = (v: number) => (money ? ngn(v) : fmt(v));
+function Headline({ value, label, sub }: { value: string; label: string; sub: string }) {
   return (
     <div className="card kpi">
+      <div className="big" style={{ color: SB }}>{value}</div>
       <div className="label">{label}</div>
-      <div className="row" style={{ alignItems: "baseline", gap: 10, marginTop: 6 }}>
-        <span className="big" style={{ color: SB }}>{f(sb)}</span>
-        <span className={"b delta " + (good ? "good" : "bad")}>{pct > 0 ? "−" : "+"}{Math.abs(pct)}%</span>
-      </div>
-      <div className="hint">without StockBridge: <span className="mono">{f(base)}</span></div>
+      <div className="hint">{sub}</div>
     </div>
   );
 }
@@ -26,9 +20,8 @@ function Compare({ label, base, sb, money, lowerBetter = true }: { label: string
 function Cumulative({ data, k, title, money }: { data: any; k: string; title: string; money?: boolean }) {
   const rows = data.baseline.series.map((b: any, i: number) => ({ day: b.day, base: b[k], sb: data.stockbridge.series[i][k] }));
   return (
-    <div className="card">
-      <div className="card-h"><h2>{title}</h2><span className="sub">cumulative over 90 days</span></div>
-      <div className="card-b" style={{ height: 250 }}>
+    <div className="card-b" style={{ height: 320, paddingBottom: 28 }}>
+      <div className="small muted" style={{ marginBottom: 6 }}>{title}, added up over 90 days</div>
         <ResponsiveContainer>
           <LineChart data={rows} margin={{ top: 6, right: 12, left: money ? 18 : 0, bottom: 0 }}>
             <CartesianGrid stroke="#eeece6" vertical={false} />
@@ -40,7 +33,6 @@ function Cumulative({ data, k, title, money }: { data: any; k: string; title: st
             <Line type="monotone" dataKey="sb" name="With StockBridge" stroke={SB} strokeWidth={2.5} dot={false} />
           </LineChart>
         </ResponsiveContainer>
-      </div>
     </div>
   );
 }
@@ -48,6 +40,7 @@ function Cumulative({ data, k, title, money }: { data: any; k: string; title: st
 export default function Impact() {
   const { tick, toast } = useApp();
   const [d, setD] = useState<any>(null);
+  const [chart, setChart] = useState<"stockout_days" | "expired_value">("stockout_days");
   useEffect(() => { api("/api/impact").then(setD).catch((e) => toast(e.message, true)); }, [tick, toast]);
   if (!d) return <Empty>Running the 90-day network replay…</Empty>;
   const s = d.simulation;
@@ -56,59 +49,62 @@ export default function Impact() {
 
   return (
     <>
-      <div className="callout good">
-        <b>How we measure:</b> the same 12-facility network replayed for 90 days with identical demand, supply delays, partial and short-dated deliveries.
-        Once with every facility managing alone, once with StockBridge's daily matching. Only the policy differs. Then repeated across 10 independent random worlds.
+      <div className="lead">
+        We replayed the same 12 facilities for 90 days twice, with identical demand and delivery delays: once with each facility on its own, once with StockBridge.
+        Averaged over 10 different random runs:
       </div>
-      <div className="kpis">
-        <Compare label="Stockout days (item × facility)" base={b.stockout_days} sb={m.stockout_days} />
-        <Compare label="Patient demand left unmet (units)" base={b.unmet_units} sb={m.unmet_units} />
-        <Compare label="Medicines expired (value)" base={b.expired_value} sb={m.expired_value} money />
-        <Compare label="Emergency purchases" base={b.emergency_purchases} sb={m.emergency_purchases} />
-        <Compare label="Emergency procurement spend" base={b.emergency_spend} sb={m.emergency_spend} money />
+      <div className="kpis k4">
+        <Headline value={`−${Math.round(rb.stockout_days_pct.mean)}%`} label="days without stock" sub={`range −${Math.round(rb.stockout_days_pct.min)}% to −${Math.round(rb.stockout_days_pct.max)}%`} />
+        <Headline value={`−${Math.round(rb.unmet_pct.mean)}%`} label="patients' needs left unmet" sub={`range −${Math.round(rb.unmet_pct.min)}% to −${Math.round(rb.unmet_pct.max)}%`} />
+        <Headline value={`−${Math.round(rb.expired_value_pct.mean)}%`} label="medicine value lost to expiry" sub={`range −${Math.round(rb.expired_value_pct.min)}% to −${Math.round(rb.expired_value_pct.max)}%`} />
+        <Headline value={`₦${(rb.emergency_spend_saved.mean / 1e6).toFixed(1)}M`} label="emergency buying avoided per quarter" sub={`about ${Math.round(rb.emergency_purchases_avoided.mean)} fewer emergency purchases`} />
       </div>
-      <div className="grid g2">
-        <Cumulative data={s} k="stockout_days" title="Stockout days" />
-        <Cumulative data={s} k="expired_value" title="Value of medicines expired" money />
-      </div>
-      <div className="grid g3">
-        <div className="card">
-          <div className="card-h"><h2>Robustness</h2><span className="sub">range across 10 random worlds</span></div>
-          <table className="t small"><tbody>
-            <tr><td>Stockout days avoided</td><td className="num mono">{rb.stockout_days_pct.mean}%</td><td className="num mono muted">{r("stockout_days_pct")}%</td></tr>
-            <tr><td>Unmet demand avoided</td><td className="num mono">{rb.unmet_pct.mean}%</td><td className="num mono muted">{r("unmet_pct")}%</td></tr>
-            <tr><td>Expired value avoided</td><td className="num mono">{rb.expired_value_pct.mean}%</td><td className="num mono muted">{r("expired_value_pct")}%</td></tr>
-            <tr><td>Pharma waste avoided</td><td className="num mono">{rb.waste_pct.mean}%</td><td className="num mono muted">{r("waste_pct")}%</td></tr>
-            <tr><td>Emergency buys avoided / quarter</td><td className="num mono">{rb.emergency_purchases_avoided.mean}</td><td className="num mono muted">{r("emergency_purchases_avoided")}</td></tr>
-            <tr><td>Emergency spend saved / quarter</td><td className="num mono">{ngn(rb.emergency_spend_saved.mean)}</td><td className="num mono muted" /></tr>
-          </tbody></table>
-        </div>
-        <div className="card">
-          <div className="card-h"><h2>The carbon trade-off</h2><span className="sub">reported, not hidden</span></div>
-          <div className="card-b col small">
-            <div>Medicines are light, so the waste avoided ({fmt(b.waste_kg - m.waste_kg, 1)} kg) carries little CO₂e. Courier runs between facilities add road kilometres.</div>
-            <div className="row"><span>Transport + waste CO₂e</span><span className="right mono">{fmt(b.co2e_kg)} → {fmt(m.co2e_kg)} kg</span></div>
-            <div className="row"><span>Courier trips (consolidated "bridge runs")</span><span className="right mono">{m.trips}</span></div>
-            <div className="callout">Net transport emissions rise in this model (+{Math.abs(rb.co2e_pct.mean)}% mean across 10 worlds). Transfers are consolidated into scheduled runs every 3 days ({m.trips} courier trips per quarter for 12 facilities), with same-day runs only for urgent shortages. Next steps: routing with existing distributor vehicles and electric-motorbike dispatch. Embedded manufacturing emissions of replaced medicines are not counted, which favours the baseline.</div>
+      <div className="card">
+        <div className="card-h">
+          <div className="tabs">
+            <button className={chart === "stockout_days" ? "on" : ""} onClick={() => setChart("stockout_days")}>Days without stock</button>
+            <button className={chart === "expired_value" ? "on" : ""} onClick={() => setChart("expired_value")}>Medicine expired</button>
           </div>
+          <span className="sub right">one example run</span>
         </div>
-        <div className="card">
-          <div className="card-h"><h2>Live in this demo</h2><span className="sub">from completed transfers</span></div>
-          <table className="t small"><tbody>
-            <tr><td>Transfers completed</td><td className="num mono">{live.transfers_completed}</td></tr>
-            <tr><td>Units delivered</td><td className="num mono">{fmt(live.units_delivered)}</td></tr>
-            <tr><td>Units rescued from expiry</td><td className="num mono">{fmt(live.rescued_units)}</td></tr>
-            <tr><td>Value rescued</td><td className="num mono">{ngn(live.value_rescued_ngn)}</td></tr>
-            <tr><td>Emergency purchases avoided</td><td className="num mono">{ngn(live.procurement_avoided_ngn)}</td></tr>
-            <tr><td>Stockout days avoided</td><td className="num mono">{fmt(live.stockout_days_avoided, 1)}</td></tr>
-            <tr><td>Waste avoided</td><td className="num mono">{fmt(live.waste_kg_avoided, 2)} kg</td></tr>
-          </tbody></table>
+        <Cumulative data={s} k={chart} title={chart === "stockout_days" ? "Days without stock" : "Value of medicine expired"} money={chart === "expired_value"} />
+      </div>
+
+      <details className="card fold">
+        <summary>The trade-off: transport emissions go up</summary>
+        <div className="card-b col small">
+          <div>Saved medicine weighs little ({fmt(b.waste_kg - m.waste_kg, 1)} kg of waste avoided), but courier runs add road kilometres. Total CO₂e goes from {fmt(b.co2e_kg)} to {fmt(m.co2e_kg)} kg
+            (+{Math.abs(rb.co2e_pct.mean)}% on average). We already group transfers into one courier run every 3 days ({m.trips} trips a quarter). Next: share existing distributor vehicles and use electric motorbikes.</div>
         </div>
-      </div>
-      <div className="card card-b small">
-        <b>SDG alignment.</b> 12.5: less pharmaceutical waste generated through expiry. 12.4: fewer expired drugs needing hazardous-waste disposal. 12.2: efficient use of procured stock. 12.6: auditable reporting by facilities.
-        Also 3.8: access to essential medicines. <span className="muted">Assumptions: {d.assumptions.note} CO₂e factors: {d.assumptions.co2e_kg_per_kg_pharma_waste} kg/kg waste, {d.assumptions.co2e_kg_per_vehicle_km} kg/vehicle-km, {d.assumptions.emergency_procurement_trip_km} km per emergency buy.</span>
-      </div>
+      </details>
+      <details className="card fold">
+        <summary>Full results across all 10 runs</summary>
+        <table className="t small"><thead><tr><th>Result</th><th className="num">Average</th><th className="num">Range</th></tr></thead><tbody>
+          <tr><td>Stockout days avoided</td><td className="num mono">{rb.stockout_days_pct.mean}%</td><td className="num mono muted">{r("stockout_days_pct")}%</td></tr>
+          <tr><td>Unmet demand avoided</td><td className="num mono">{rb.unmet_pct.mean}%</td><td className="num mono muted">{r("unmet_pct")}%</td></tr>
+          <tr><td>Expired value avoided</td><td className="num mono">{rb.expired_value_pct.mean}%</td><td className="num mono muted">{r("expired_value_pct")}%</td></tr>
+          <tr><td>Pharmaceutical waste avoided</td><td className="num mono">{rb.waste_pct.mean}%</td><td className="num mono muted">{r("waste_pct")}%</td></tr>
+          <tr><td>Emergency buys avoided per quarter</td><td className="num mono">{rb.emergency_purchases_avoided.mean}</td><td className="num mono muted">{r("emergency_purchases_avoided")}</td></tr>
+          <tr><td>Emergency spend saved per quarter</td><td className="num mono">{ngn(rb.emergency_spend_saved.mean)}</td><td className="num mono muted" /></tr>
+        </tbody></table>
+      </details>
+      <details className="card fold">
+        <summary>From transfers completed in this demo ({live.transfers_completed})</summary>
+        <table className="t small"><tbody>
+          <tr><td>Units delivered</td><td className="num mono">{fmt(live.units_delivered)}</td></tr>
+          <tr><td>Units saved from expiry</td><td className="num mono">{fmt(live.rescued_units)} ({ngn(live.value_rescued_ngn)})</td></tr>
+          <tr><td>Emergency purchases avoided</td><td className="num mono">{ngn(live.procurement_avoided_ngn)}</td></tr>
+          <tr><td>Stockout days avoided</td><td className="num mono">{fmt(live.stockout_days_avoided, 1)}</td></tr>
+          <tr><td>Waste avoided</td><td className="num mono">{fmt(live.waste_kg_avoided, 2)} kg</td></tr>
+        </tbody></table>
+      </details>
+      <details className="card fold">
+        <summary>SDG targets and assumptions</summary>
+        <div className="card-b small">
+          SDG 12.5 less waste from expiry · 12.4 fewer expired drugs needing hazardous disposal · 12.2 efficient use of procured stock · 12.6 auditable reporting · 3.8 access to essential medicines.
+          <div className="muted" style={{ marginTop: 6 }}>{d.assumptions.note} CO₂e factors: {d.assumptions.co2e_kg_per_kg_pharma_waste} kg/kg waste, {d.assumptions.co2e_kg_per_vehicle_km} kg/vehicle-km, {d.assumptions.emergency_procurement_trip_km} km per emergency buy.</div>
+        </div>
+      </details>
     </>
   );
 }

@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip as RTooltip, XAxis, YAxis } from "recharts";
 import { api, fmt, ngn } from "../api";
 import { useApp } from "../ctx";
-import { Confidence, DosBar, Empty, Status } from "../ui";
+import { DosBar, Empty, Status } from "../ui";
 
 const ACTIONS = [
   { id: "issue", label: "Issue to ward" },
@@ -49,7 +49,6 @@ function ActionForm({ row, facility }: { row: any; facility: string }) {
           <select className="input" value={reason} onChange={(e) => setReason(e.target.value)}><option value="damaged">Damaged</option><option value="expired">Expired</option></select></label>}
         <button className="btn primary" onClick={submit}>Record</button>
       </div>
-      <div className="tiny muted">Every action is an append-only ledger event. Mistakes are corrected with a reversal, never by editing history.</div>
     </div>
   );
 }
@@ -62,22 +61,24 @@ function Detail({ row, facility }: { row: any; facility: string }) {
   }, [facility, row.resource_id, tick]);
   const series = row.demand_series.map((v: number, i: number) => ({ d: i - row.demand_series.length + 1, v }));
   return (
-    <div className="grid g2" style={{ padding: "6px 4px 10px" }}>
-      <div className="col" style={{ gap: 12 }}>
+    <div className="col" style={{ padding: "6px 4px 10px", gap: 14 }}>
+      {["critical", "at_risk"].includes(row.status) && (
+        <div className="callout bad row wrap"><span>This will run out before the next delivery.</span>
+          <button className="btn primary right" onClick={() => openMatch({ recipient: facility, resource: row.resource_id })}>Find supply nearby</button></div>
+      )}
+      <div className="grid g2">
         <ActionForm row={row} facility={facility} />
         <div>
-          <div className="small b">Lots on hand (first-expiry-first-out)</div>
-          <table className="t small"><thead><tr><th>Batch</th><th>Expiry</th><th className="num">Qty</th><th className="num">Won't be used in time</th></tr></thead>
+          <div className="small b">Batches on the shelf <span className="muted">(oldest expiry used first)</span></div>
+          <table className="t small"><thead><tr><th>Batch</th><th>Expiry</th><th className="num">Qty</th><th className="num">Will expire unused</th></tr></thead>
             <tbody>{row.lots.map((l: any) => (
               <tr key={l.batch_id}><td className="mono">{l.batch_no}</td><td className="mono">{l.expiry_date} <span className="muted">({l.days_left}d)</span></td>
                 <td className="num mono">{fmt(l.qty)}</td><td className="num mono" style={{ color: l.at_risk ? "var(--crit)" : undefined }}>{l.at_risk || "—"}</td></tr>
             ))}{row.lots.length === 0 && <tr><td colSpan={4} className="muted">No usable stock</td></tr>}</tbody></table>
         </div>
-        {["critical", "at_risk"].includes(row.status) && (
-          <button className="btn primary" onClick={() => openMatch({ recipient: facility, resource: row.resource_id })}>Find supply in the network</button>
-        )}
       </div>
-      <div className="col" style={{ gap: 12 }}>
+      <details className="why"><summary>More detail: demand trend and ledger history</summary>
+      <div className="grid g2" style={{ marginTop: 10 }}>
         <div>
           <div className="small b">Daily demand, last 28 days <span className="muted">(issues + unmet requests)</span></div>
           <div style={{ height: 120 }}>
@@ -105,6 +106,7 @@ function Detail({ row, facility }: { row: any; facility: string }) {
           </div>
         </div>
       </div>
+      </details>
     </div>
   );
 }
@@ -127,31 +129,26 @@ export default function Store() {
             <select className="input" value={fac} onChange={(e) => setFac(e.target.value)}>
               {meta?.facilities.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
             </select></label>
-        ) : <span className="muted small">Your facility's private stock ledger. Other facilities only see status and availability bands.</span>}
+        ) : null}
       </div>
       {!d ? <Empty>{who.role === "logistics" ? "Logistics riders don't see facility stock." : "Loading…"}</Empty> : (
         <div className="card">
           <div className="card-h"><h2>{d.facility.name}</h2><span className="sub">{d.facility.kind} · {d.facility.area}{!d.facility.cold_chain && " · no verified cold storage"}</span>
-            <span className="small muted right">Click a row to record activity</span></div>
+            <span className="small muted right">Tap an item to record stock in or out</span></div>
           <div style={{ overflowX: "auto" }}>
             <table className="t">
-              <thead><tr><th>Item</th><th>Status</th><th className="num">Usable</th><th className="num">Demand/day</th><th style={{ width: 150 }}>Days of stock · resupply</th>
-                <th className="num">Expiring unused</th><th>Data</th><th className="num">Can share</th></tr></thead>
+              <thead><tr><th>Item</th><th>Status</th><th style={{ width: 220 }}>Lasts</th><th className="num">On shelf</th></tr></thead>
               <tbody>
                 {d.rows.map((r: any) => (
                   <Fragment key={r.resource_id}>
                     <tr className={"click" + (open === r.resource_id ? " open" : "")} onClick={() => setOpen(open === r.resource_id ? null : r.resource_id)}>
-                      <td><div className="b">{r.resource}</div><div className="tiny muted">{r.unit}{r.cold_chain ? " · cold chain" : ""}{r.unmet_28d ? ` · ${r.unmet_28d} unmet requests` : ""}</div></td>
+                      <td><div className="b">{r.resource}</div><div className="tiny muted">{r.unit}{r.cold_chain ? " · keep cold" : ""}{r.expiry_at_risk ? ` · ${ngn(r.expiry_at_risk_value)} expiring unused` : ""}{r.confidence < 0.5 ? " · needs a recount" : ""}</div></td>
                       <td><Status s={r.status} /></td>
-                      <td className="num mono">{fmt(r.usable)}{r.reserved ? <div className="tiny muted">+{r.reserved} reserved</div> : null}</td>
-                      <td className="num mono">{r.daily_demand}</td>
-                      <td><div className="row small mono" style={{ justifyContent: "space-between" }}><span>{r.days_of_stock}d</span><span className="muted">{r.replenish_days}d</span></div>
+                      <td><div className="small" style={{ marginBottom: 3 }}><b className="mono">{r.days_of_stock}</b> days <span className="muted">· delivery in {r.replenish_days}</span></div>
                         <DosBar dos={r.days_of_stock} replenish={r.replenish_days} status={r.status} /></td>
-                      <td className="num mono" style={{ color: r.expiry_at_risk ? "var(--crit)" : undefined }}>{r.expiry_at_risk ? `${fmt(r.expiry_at_risk)} · ${ngn(r.expiry_at_risk_value)}` : "—"}</td>
-                      <td><Confidence v={r.confidence} days={r.days_since_count} /></td>
-                      <td className="num mono">{r.transferable || "—"}</td>
+                      <td className="num mono">{fmt(r.usable)}{r.reserved ? <div className="tiny muted">+{r.reserved} promised</div> : null}</td>
                     </tr>
-                    {open === r.resource_id && <tr><td colSpan={8} style={{ background: "#fbfcfb" }}><Detail row={r} facility={fac} /></td></tr>}
+                    {open === r.resource_id && <tr><td colSpan={4} style={{ background: "#fbfcfb" }}><Detail row={r} facility={fac} /></td></tr>}
                   </Fragment>
                 ))}
               </tbody>
