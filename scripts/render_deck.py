@@ -18,8 +18,8 @@ out = ROOT / "docs" / "StockBridge_pitch_deck.pdf"
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1600, "height": 900})
-    pg.goto(tmp.as_uri())
-    pg.wait_for_load_state("networkidle")
+    pg.goto(tmp.as_uri(), wait_until="load", timeout=90000)
+    pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(800)
     n = pg.locator("section.s").count()
     pg.pdf(path=str(out), width="1600px", height="900px", print_background=True)
