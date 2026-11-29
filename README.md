@@ -14,11 +14,24 @@ StockBridge is a low-friction stock ledger and a safe redistribution network for
 
 ## The problem
 
-Essential-medicine shortages and medicine waste happen **at the same time in the same city**. One hospital's labour ward runs out of oxytocin. Three kilometres away, a private clinic writes off a batch that expired on its shelf. Each facility plans alone:
+Essential-medicine shortages and medicine waste happen **at the same time in the same city**. Nigeria's 2023 National Health Facility Survey (3,330 facilities) found that, on average, only **about 35% of essential drugs were available and unexpired**. One hospital's labour ward runs out of oxytocin. Three kilometres away, a private clinic writes off a batch that expired on its shelf. Each facility plans alone:
 
 - **Waste (SDG 12.4, 12.5).** Expired medicines become pharmaceutical waste that needs hazardous disposal.
 - **Unnecessary procurement (SDG 12.2).** Stockouts trigger emergency purchases at premium prices, while usable stock sits idle nearby.
 - **Patients go without.** Today, pharmacists ask "who has X?" in WhatsApp groups. Those answers are unverified, nothing gets reserved, and nothing is auditable.
+
+### What the research says
+
+| | Finding | Source |
+|---|---|---|
+| Shortage | Only ~35% of essential drugs available and unexpired (PHCs 34.3%, secondary 50.6%) | [NBS 2023 via Guardian](https://guardian.ng/news/only-35-of-sampled-nigerian-health-facilities-have-essential-drugs-nbs/) |
+| Hospitals | 69.5% of surveyed pharmacists often face stockouts of vital medicines; 85.2% of those work in hospitals | [Challenges of Medicine Supply in Nigeria](https://www.researchgate.net/publication/372420425_Challenges_of_Medicine_Supply_in_Nigeria) |
+| Stakes | ~75,000 maternal deaths in Nigeria in 2023, ~28.7% of the global total (UN) | [Dawn](https://www.dawn.com/news/1902684) |
+| Cold chain | 74.2% of oxytocin samples failed a national quality audit; up to 40% of PHCs lack electricity | [Quality audit](https://www.researchgate.net/publication/322815755_Quality_medicines_in_maternal_health_Results_of_oxytocin_misoprostol_magnesium_sulfate_and_calcium_gluconate_quality_audits), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11973754/) |
+| Paper records | ~20,000 Nigerian PHCs still keep paper stock records | [VillageReach 2026](https://www.villagereach.org/2026/08/21/bringing-nigerias-vaccine-last-mile-into-view/) |
+| Redistribution works | South Africa: 68% of inter-facility transfers driven by overstock or short-dated stock. Ethiopia: expiry is ~98% of wastage value, and staff blame the lack of transfer mechanisms | [PMC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10583440/), [PubMed](https://pubmed.ncbi.nlm.nih.gov/42051380/) |
+
+Full brief with all sources, the evidence that challenged our design, and open questions: [docs/evidence.md](docs/evidence.md).
 
 Existing logistics systems mostly move stock **down** a supply chain (government or distributor → facility). StockBridge moves it **sideways**, between facilities. In operations research this is called *lateral transshipment*.
 
@@ -30,7 +43,7 @@ Existing logistics systems mostly move stock **down** a supply chain (government
 | ≡ | **Double-entry stock ledger** | Quantities are never edited. Every event moves units between buckets (`on_hand → reserved → in_transit → on_hand`) and sums to zero, so stock is conserved across the whole network and fully auditable. |
 | ◎ | **Shortage & expiry intelligence** | Days of stock against the next confirmed resupply. First-expiry-first-out projection of what will expire unused. Unmet requests added back so stockouts don't hide demand. |
 | ✓ | **Data-confidence score** | Trust in each stock figure halves every 7 days since the last physical count. Stale figures can't be matched until someone re-counts. |
-| ⇄ | **Eligibility-first matching** | Donor reserve, use-before-expiry, cold chain at both ends and in transit, data freshness and travel time are hard checks. Only then are donors ranked. Every rejection shows its reason. |
+| ⇄ | **Eligibility-first matching** | Valid PCN premises licence, donor reserve, use-before-expiry, cold chain at both ends and in transit, data freshness and travel time are hard checks. NAFDAC-controlled medicines are never matched. Only then are donors ranked. Every rejection shows its reason. |
 | ↻ | **Expiry rescue** | The donor's incentive: stock that would expire unused gets used instead of written off, and that value is recovered. |
 | ⛟ | **Safe transfer lifecycle** | `REQUESTED → APPROVED → RESERVED → DISPATCHED → RECEIVED → COMPLETED` (or `DISPUTED`). Stock is reserved so it can't be promised twice, and stays in transit until the recipient confirms. |
 | ⚡ | **Offline-first** | Actions queue on the device with idempotency keys and replay exactly once. Conflicts, such as two phones issuing the last units, are detected, not silently applied. |
@@ -43,27 +56,27 @@ We replayed the same 12-facility network for 90 days with identical demand, supp
 
 | Metric (90 days, 12 facilities) | Change with StockBridge (mean) | Range across 10 worlds |
 |---|---|---|
-| Stockout days | **−26%** | −19% to −35% |
-| Patient demand left unmet | **−29%** | −18% to −39% |
-| Value of medicines expired | **−88%** | −45% to −100% |
-| Pharmaceutical waste (kg) | **−83%** | −31% to −100% |
-| Emergency purchases avoided | **56 per quarter** | 43 to 70 |
-| Emergency procurement spend saved | **₦7.6M per quarter** | ₦5.4M to ₦9.0M |
-| Transport + waste CO₂e | **+33%** ⚠ | +16% to +52% |
+| Stockout days | **−29%** | −22% to −32% |
+| Patient demand left unmet | **−33%** | −17% to −42% |
+| Value of medicines expired | **−73%** | −13% to −100% |
+| Pharmaceutical waste (kg) | **−74%** | −11% to −100% |
+| Emergency purchases avoided | **65 per quarter** | 52 to 77 |
+| Emergency procurement spend saved | **₦8.8M per quarter** | ₦7.0M to ₦9.9M |
+| Transport + waste CO₂e | **+33%** ⚠ | +23% to +46% |
 
-**A trade-off we report rather than hide.** Medicines are light, so the waste avoided carries little carbon, while courier runs add kilometres. Consolidating transfers into scheduled "bridge runs" already cut trips by more than half. Routing via existing distributor vehicles is next. The embedded emissions of replacement manufacturing are not counted, which favours the baseline.
+**A trade-off we report rather than hide.** Medicines are light, so the waste avoided carries little carbon, while courier runs add kilometres. Transfers are already consolidated into scheduled "bridge runs" every 3 days. Routing via existing distributor vehicles is next. The embedded emissions of replacement manufacturing are not counted, which favours the baseline.
 
 > All facilities are fictional and all data is simulated. Unit costs (₦) and emission factors are illustrative assumptions in [`backend/app/engines/config.py`](backend/app/engines/config.py).
 
 ## Demo story (3 minutes)
 
-1. **Network → Recommended actions.** Surulere Maternity has 2.5 days of oxytocin left, and resupply is 7 days away.
-2. **Review match.** Yaba Mainland is the best match: 24 minutes away, cold chain on both ends, and a batch that would otherwise **expire unused**. Six other facilities are rejected, each with its reason: no cold storage, needs its own stock, counted 20 days ago, or too far for a cold-chain run.
+1. **Network → Recommended actions.** Surulere Maternity has under 3 days of oxytocin left, and resupply is 7 days away.
+2. **Review match.** Yaba Mainland is the best match: 24 minutes away, cold chain on both ends, and a batch that would otherwise **expire unused**. Nine other facilities are rejected, each with its reason: no cold storage, needs its own stock, counted 20 days ago, too far for a cold-chain run, or a lapsed pharmacy licence.
 3. **Request → Yaba pharmacist verifies and approves → stock reserved → cold box confirmed → dispatched.**
 4. **Go offline**, confirm receipt on the device, then reconnect. It syncs exactly once, and both ledgers reconcile.
-5. **Capture.** Send *"Gave labour ward 20 oxy amp this morning. Maternity ask for mag sulphate 10 but we no get."* Or tap the **sample bin card photo**: the AI extracts 6 entries and flags the card's 20-unit balance error.
-6. **Magnesium sulphate.** No facility can safely spare it, so StockBridge escalates one consolidated order instead of five emergency buys.
-7. **Impact** and **Ledger** pages: the 90-day replay, and proof that all 13,000+ events balance to zero.
+5. **Capture.** Send *"Gave labour ward 20 oxy amp this morning. OPD ask for malaria test kit 10 but we no get."* Or tap the **sample bin card photo**: the AI extracts 6 entries and flags the card's 20-unit balance error.
+6. **Malaria rapid diagnostic tests.** No facility can safely spare them, so StockBridge escalates one consolidated order instead of five emergency buys. (RDT stockouts in more than half of facilities in five states are documented.) Pethidine, a controlled medicine, is never matched at all.
+7. **Impact** and **Ledger** pages: the 90-day replay, and proof that all 15,000+ events balance to zero.
 
 Use the **Acting as** menu to switch between storekeeper, pharmacist, logistics rider and network coordinator. Permissions change accordingly.
 
@@ -137,16 +150,16 @@ railway domain --service stockbridge
 ## Tests
 
 ```bash
-cd backend && pytest -q        # 18 tests
+cd backend && pytest -q        # 20 tests
 ```
 
-These cover the scenarios that make the system trustworthy: receipt and issue balances, duplicate prevention, offline sync, two phones issuing the same last units (conflict), donor reserve, stale data, cold chain, expiry rescue ranking, escalation, expired batches never usable, rejected transfers keeping donor stock, in-transit stock unavailable at both ends, full reconciliation, short receipts disputed (and still balanced), reservations preventing double promises, AI drafts requiring confirmation, access control, and reversals.
+These cover the scenarios that make the system trustworthy: receipt and issue balances, duplicate prevention, offline sync, two phones issuing the same last units (conflict), donor reserve, stale data, cold chain, expiry rescue ranking, escalation, expired batches never usable, rejected transfers keeping donor stock, in-transit stock unavailable at both ends, full reconciliation, short receipts disputed (and still balanced), reservations preventing double promises, AI drafts requiring confirmation, access control, reversals, lapsed pharmacy licences, and controlled medicines never being matched or transferred.
 
 `scripts/e2e_screens.py` drives the full demo in a real browser (Playwright) and regenerates the screenshots.
 
 ## Data & analysis
 
-- `data/*.csv`: the simulated dataset (facilities, items, batches, 13,425 events, 26,850 postings, counts, purchase orders, unmet requests, today's network snapshot) and the simulation outputs. Regenerate with `cd backend && python ../scripts/export_data.py`.
+- `data/*.csv`: the simulated dataset (facilities, items, batches, 15,698 events, 31,396 postings, counts, purchase orders, unmet requests, today's network snapshot) and the simulation outputs. Regenerate with `cd backend && python ../scripts/export_data.py`.
 - `notebooks/stockbridge_analysis.ipynb`: ledger conservation check, demand-forecast backtest (naive vs 28-day mean vs recency-weighted, by WAPE), network position, matching walkthrough, 90-day impact replay, robustness across 10 worlds, and sensitivity to the donor-reserve policy.
 
 ## API (selected)
@@ -167,6 +180,8 @@ Identity for the demo is passed in headers (`X-Actor`, `X-Role`, `X-Facility`), 
 ## Safety, regulation and limits
 
 - StockBridge **recommends**; licensed people **approve**. Medicine redistribution must follow NAFDAC and institutional procedures. No match makes a medicine legally or clinically transferable on its own.
+- Only facilities with a valid **Pharmacy Council of Nigeria premises registration** can supply (FMoH distribution guidelines). **NAFDAC-controlled medicines** are excluded from peer-to-peer matching entirely.
+- Prior art we build on: Zambia's eLMIS expiry tracking and stock-transfer analytics, and Uganda's redistribution guidelines. StockBridge adds public–private sharing, paper-to-ledger capture for facilities without eLMIS, and a trust layer (conservation, confidence, reservation).
 - No patient data is stored. Alerts are operational warnings, not clinical decisions.
 - The data is simulated. The first real-world step is validating workflows with hospital pharmacists and storekeepers: do stores keep bin cards per item, record issues per department, and who authorises transfers?
 

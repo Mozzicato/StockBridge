@@ -1,3 +1,3 @@
 policy,stockout_days,unmet_units,expired_units,expired_value,waste_kg,emergency_purchases,emergency_spend,transfers,transfer_km,rescued_units,rescued_value,trips,co2e_kg
-baseline,396,7175,210,238200.0,19.3,191,21835983.0,0,0.0,0,0.0,0,1948.7
-stockbridge,276,5024,11,19800.0,0.3,131,12356032.0,229,5019.2,371,353500.0,105,2565.5
+baseline,458,9279,1005,650760.0,40.6,226,28125994.0,0,0.0,0,0.0,0,2341.2
+stockbridge,308,6683,21,55600.0,5.5,134,16912350.0,275,6113.6,834,338610.0,115,2879.4

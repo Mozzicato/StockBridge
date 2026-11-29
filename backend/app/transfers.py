@@ -37,6 +37,8 @@ def _guard(t: Transfer, action: str):
 
 
 def create(db: Session, *, recipient_id, donor_id, resource_id, qty, actor) -> Transfer:
+    if db.get(Resource, resource_id).controlled:
+        raise LedgerError("controlled medicines cannot be transferred between facilities through StockBridge")
     snap = snapshot(db)
     m = find_matches(snap, recipient_id, resource_id, qty)
     cand = next((c for c in m["eligible"] if c["facility_id"] == donor_id), None)

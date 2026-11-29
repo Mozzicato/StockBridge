@@ -89,7 +89,7 @@ export default function Impact() {
             <div>Medicines are light, so the waste avoided ({fmt(b.waste_kg - m.waste_kg, 1)} kg) carries little CO₂e. Courier runs between facilities add road kilometres.</div>
             <div className="row"><span>Transport + waste CO₂e</span><span className="right mono">{fmt(b.co2e_kg)} → {fmt(m.co2e_kg)} kg</span></div>
             <div className="row"><span>Courier trips (consolidated "bridge runs")</span><span className="right mono">{m.trips}</span></div>
-            <div className="callout">Net transport emissions rise in this model (+{Math.abs(rb.co2e_pct.mean)}% mean across 10 worlds). Consolidating transfers into scheduled runs cut trips from ~270 to ~{m.trips}. Next steps: routing with existing distributor vehicles and electric-motorbike dispatch. Embedded manufacturing emissions of replaced medicines are not counted, which favours the baseline.</div>
+            <div className="callout">Net transport emissions rise in this model (+{Math.abs(rb.co2e_pct.mean)}% mean across 10 worlds). Transfers are consolidated into scheduled runs every 3 days ({m.trips} courier trips per quarter for 12 facilities), with same-day runs only for urgent shortages. Next steps: routing with existing distributor vehicles and electric-motorbike dispatch. Embedded manufacturing emissions of replaced medicines are not counted, which favours the baseline.</div>
           </div>
         </div>
         <div className="card">

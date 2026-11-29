@@ -42,6 +42,9 @@ class Facility(Base):
     # What the facility exposes to the network: exact quantities stay private,
     # the network only sees availability bands.
     share_policy: Mapped[str] = mapped_column(String(16), default="bands")
+    # Pharmacy Council of Nigeria premises registration (FMoH distribution guidelines require it)
+    pcn_reg_no: Mapped[str] = mapped_column(String(32), default="")
+    pcn_valid_until: Mapped[date | None] = mapped_column(Date, nullable=True)
 
 
 class Resource(Base):
@@ -57,6 +60,8 @@ class Resource(Base):
     critical: Mapped[bool] = mapped_column(Boolean, default=False)
     lead_time_days: Mapped[int] = mapped_column(Integer, default=14)
     keywords: Mapped[str] = mapped_column(String(200), default="")
+    # NAFDAC-controlled medicines are never redistributed peer-to-peer
+    controlled: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class Batch(Base):

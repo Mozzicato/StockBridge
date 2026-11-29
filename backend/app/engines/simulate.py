@@ -51,7 +51,7 @@ def _draws(seed):
     profile = {}
     for fi, f in enumerate(FACILITIES):
         for ri, r in enumerate(RESOURCES):
-            if f[2] == "phc" and r[0] not in PHC_ITEMS:
+            if (f[2] == "phc" and r[0] not in PHC_ITEMS) or r[11]:  # controlled medicines are never transferred
                 continue
             lam = r[9] * f[7] * rng.uniform(0.7, 1.3)
             # private facilities over-order, PHCs under-order — the imbalance that wastes stock

@@ -67,6 +67,7 @@ export default function MatchDrawer() {
               <div><div className="tiny muted">Days left</div><div className="mono b">{d.recipient.days_of_stock}</div></div>
               <div><div className="tiny muted">Needed to bridge to resupply</div><div className="mono b">{fmt(d.need)} {d.resource.unit}s</div></div>
               {d.resource.cold_chain && <span className="pill info">Cold chain item</span>}
+              {d.resource.controlled && <span className="pill critical">NAFDAC-controlled</span>}
             </div>
 
             {d.escalation && (

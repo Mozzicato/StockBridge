@@ -61,18 +61,23 @@
 <section class="s">
   <div class="kicker">The problem</div>
   <h2>Shortage and waste happen at the same time, in the same city.</h2>
+  <div class="row" style="margin-bottom:26px">
+    <div class="card" style="flex:1;padding:18px 24px"><div class="big" style="font-size:46px">35%</div><div class="lbl" style="font-size:18px">of essential drugs available and unexpired, on average, across 3,330 Nigerian facilities (NBS 2023)</div></div>
+    <div class="card" style="flex:1;padding:18px 24px"><div class="big" style="font-size:46px">69.5%</div><div class="lbl" style="font-size:18px">of surveyed pharmacists often face stockouts of vital medicines, mostly in hospitals</div></div>
+    <div class="card" style="flex:1;padding:18px 24px"><div class="big" style="font-size:46px">~28.7%</div><div class="lbl" style="font-size:18px">of the world's maternal deaths happen in Nigeria (UN, 2023)</div></div>
+  </div>
   <div class="row" style="flex:1">
     <div class="card col" style="flex:1;border-top:6px solid var(--crit)">
       <span class="pill bad" style="align-self:flex-start">Hospital A · public</span>
-      <p style="margin:0">Labour ward has <b>2.5 days</b> of oxytocin left. Resupply is <b>7 days</b> away. Next step: an emergency purchase at a premium, or mothers go without.</p>
+      <p style="margin:0">Labour ward has <b>under 3 days</b> of oxytocin left. Resupply is <b>7 days</b> away. Next step: an emergency purchase at a premium, or mothers go without.</p>
     </div>
     <div class="card col" style="flex:1;border-top:6px solid var(--risk)">
       <span class="pill warn" style="align-self:flex-start">Clinic B · private · 3.5 km away</span>
-      <p style="margin:0">Holds a batch that will <b>expire in 26 days</b>, three times what it can use in time. Next step: write it off as hazardous pharmaceutical waste.</p>
+      <p style="margin:0">Holds a batch that will <b>expire in 26 days</b>, far more than it can use in time. Next step: write it off as hazardous pharmaceutical waste.</p>
     </div>
   </div>
-  <p style="margin-top:30px">Neither knows about the other. Today the "system" is a pharmacists' WhatsApp group: unverified, nothing reserved, nothing auditable. Existing logistics tools move stock <i>down</i> the supply chain, not <i>sideways</i> between facilities.</p>
-  <div class="foot"><span>Illustrative scenario from our simulated Lagos network</span><span>2</span></div>
+  <p style="margin-top:22px;font-size:22px">Neither knows about the other. Today the "system" is a pharmacists' WhatsApp group: unverified, nothing reserved, nothing auditable. Existing logistics tools move stock <i>down</i> the supply chain, not <i>sideways</i> between facilities.</p>
+  <div class="foot"><span>Statistics: NBS National Health Facility Survey 2023; pharmacist survey (FCT); UN maternal mortality estimates. Hospital A/B: simulated scenario. Sources in docs/evidence.md</span><span>2</span></div>
 </section>
 
 <!-- 3 Root causes -->
@@ -80,12 +85,12 @@
   <div class="kicker">Why it persists</div>
   <h2>Four gaps keep good stock from reaching patients.</h2>
   <div class="row" style="flex-wrap:wrap;gap:24px">
-    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">No shared, trustworthy picture</b><p>Paper bin cards and isolated spreadsheets. A stock figure from last month looks as confident as one from today.</p></div>
-    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">Recording is a chore</b><p>Storekeepers won't use another heavy app. Connectivity drops.</p></div>
-    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">No safe way to share</b><p>Donors fear running short themselves. Cold chain and expiry rules make ad-hoc swaps risky.</p></div>
-    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">No reason for donors to share</b><p>Unless the stock they give is stock they would otherwise <i>lose</i>.</p></div>
+    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">No shared, trustworthy picture</b><p>~20,000 Nigerian PHCs still keep paper stock records. Facilities that report late see more stockouts (25% vs 17%).</p></div>
+    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">Recording is a chore</b><p>Power and internet gaps force parallel paper and digital records (OpenLMIS evaluation, Nigeria).</p></div>
+    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">No safe way to share</b><p>74.2% of oxytocin samples failed a national quality audit; up to 40% of PHCs lack power for cold storage. Ad-hoc swaps are risky.</p></div>
+    <div class="card" style="flex:1 1 40%"><b style="font-size:26px">No transfer mechanism</b><p>Ethiopia: expiry is ~98% of wasted value, blamed on no way to transfer. South Africa: 68% of transfers move overstock or short-dated stock.</p></div>
   </div>
-  <div class="foot"><span>SDG 12.2 efficient use · 12.4 hazardous waste · 12.5 waste generation</span><span>3</span></div>
+  <div class="foot"><span>Sources: VillageReach 2026; IJRISS 2026; PMC OpenLMIS study; national uterotonic audit; PubMed (Ethiopia); BMC 2023 (KZN). See docs/evidence.md</span><span>3</span></div>
 </section>
 
 <!-- 4 Solution -->
@@ -99,7 +104,7 @@
     <div class="arrow">→</div>
     <div class="card"><b>◎ Intelligence</b><span>Days of stock vs. resupply, FEFO expiry risk, data-confidence decay.</span></div>
     <div class="arrow">→</div>
-    <div class="card"><b>⇄ Match</b><span>Hard safety checks first (reserve, cold chain, expiry, freshness, distance), then a transparent score.</span></div>
+    <div class="card"><b>⇄ Match</b><span>Hard checks first (PCN licence, reserve, cold chain, expiry, freshness, distance), then a transparent score. Controlled medicines never matched.</span></div>
     <div class="arrow">→</div>
     <div class="card"><b>⛟ Transfer</b><span>Approve → reserve → dispatch → receive. Both ledgers reconcile.</span></div>
   </div>
@@ -117,13 +122,14 @@
   <div class="row" style="flex:1;align-items:flex-start">
     <img class="shot" style="width:58%" src="../screenshots/02-match.png">
     <div class="col" style="flex:1">
-      <p style="margin:0"><span class="pill ok">Best match · 93.9</span><br>Yaba: 24 min away, cold chain on both ends, and 128 ampoules that would expire unused.</p>
+      <p style="margin:0"><span class="pill ok">Best match · 95.0</span><br>Yaba: 24 min away, cold chain on both ends, and 92 ampoules that would expire unused.</p>
       <p style="margin:0"><span class="pill bad">Rejected</span></p>
       <ul>
         <li>Ajegunle: no verified cold storage</li>
         <li>Apapa: counted 20 days ago, too stale</li>
         <li>Ikeja, Oshodi: need their own stock</li>
         <li>Ikorodu: 97 min, beyond the cold-chain limit</li>
+        <li>Epe: pharmacy premises licence lapsed</li>
       </ul>
     </div>
   </div>
@@ -138,11 +144,11 @@
     <img class="shot" style="width:44%" src="../../frontend/public/sample-bincard.png">
     <div class="col" style="flex:1">
       <div class="card"><b style="font-size:23px">Photo → 6 draft entries in ~12 s</b><p style="margin:6px 0 0">Dates, issues by ward, receipt with batch and expiry. It <b>caught the card's 20-unit balance error</b> and asked the storekeeper to check.</p></div>
-      <div class="card"><b style="font-size:23px">"Maternity ask for mag sulphate 10 but we no get"</b><p style="margin:6px 0 0">Recorded as <b>unmet demand</b>, so stockouts stop hiding true need. The ambiguous "10" was flagged, not guessed.</p></div>
+      <div class="card"><b style="font-size:23px">"OPD ask for malaria test kit 10 but we no get"</b><p style="margin:6px 0 0">Recorded as <b>unmet demand</b>, so stockouts stop hiding true need. Anything unclear is flagged, not guessed.</p></div>
       <p style="margin:0;font-size:21px">Claude Haiku 5.5 with schema-validated JSON. Drafts never touch stock until a person confirms.</p>
     </div>
   </div>
-  <div class="foot"><span>Sample bin card is simulated</span><span>6</span></div>
+  <div class="foot"><span>Why photos: ~20,000 Nigerian PHCs still keep paper stock records. Sample bin card is simulated.</span><span>6</span></div>
 </section>
 
 <!-- 7 Trust -->
@@ -150,7 +156,7 @@
   <div class="kicker">Innovation · trust by construction</div>
   <h2 style="color:#fff">Stock can't appear, vanish, or be promised twice.</h2>
   <div class="row">
-    <div class="card" style="flex:1"><div class="big">0</div><div class="lbl">unbalanced events across 13,425 ledger events. Every movement sums to zero.</div></div>
+    <div class="card" style="flex:1"><div class="big">0</div><div class="lbl">unbalanced events across 15,698 ledger events. Every movement sums to zero.</div></div>
     <div class="card" style="flex:1"><div class="big">409</div><div class="lbl">Conflict returned when two offline phones issue the same last units. The second one doesn't silently pass.</div></div>
     <div class="card" style="flex:1"><div class="big">½</div><div class="lbl">Data confidence halves every 7 days without a physical count. Stale figures must be re-counted before sharing.</div></div>
   </div>
@@ -159,7 +165,7 @@
     <li>In-transit stock is available at neither end; short receipts become <b style="color:#fff">DISPUTED</b> with the loss recorded.</li>
     <li>Role- and facility-scoped permissions plus a full audit log. No patient data stored.</li>
   </ul>
-  <div class="foot"><span>18 automated tests cover these guarantees</span><span>7</span></div>
+  <div class="foot"><span>20 automated tests cover these guarantees</span><span>7</span></div>
 </section>
 
 <!-- 8 Impact -->
@@ -167,10 +173,10 @@
   <div class="kicker">Measured impact · 90-day replay × 10 random worlds</div>
   <h2>Same demand, same supply shocks. Only the policy changes.</h2>
   <div class="row">
-    <div class="card" style="flex:1"><div class="big">−26%</div><div class="lbl">stockout days<br><span style="font-size:16px">range −19% to −35%</span></div></div>
-    <div class="card" style="flex:1"><div class="big">−29%</div><div class="lbl">patient demand left unmet<br><span style="font-size:16px">range −18% to −39%</span></div></div>
-    <div class="card" style="flex:1"><div class="big">−88%</div><div class="lbl">value of medicines expired<br><span style="font-size:16px">range −45% to −100%</span></div></div>
-    <div class="card" style="flex:1"><div class="big">₦7.6M</div><div class="lbl">emergency spend avoided per quarter (56 purchases)</div></div>
+    <div class="card" style="flex:1"><div class="big">−29%</div><div class="lbl">stockout days<br><span style="font-size:16px">range −22% to −32%</span></div></div>
+    <div class="card" style="flex:1"><div class="big">−33%</div><div class="lbl">patient demand left unmet<br><span style="font-size:16px">range −17% to −42%</span></div></div>
+    <div class="card" style="flex:1"><div class="big">−73%</div><div class="lbl">value of medicines expired<br><span style="font-size:16px">range −13% to −100%</span></div></div>
+    <div class="card" style="flex:1"><div class="big">₦8.8M</div><div class="lbl">emergency spend avoided per quarter (65 purchases)</div></div>
   </div>
   <img class="shot" style="margin-top:28px;height:300px;object-fit:cover;object-position:center 72%" src="../screenshots/09-impact.png">
   <div class="foot"><span>Simulated 12-facility Lagos network; illustrative ₦ costs. Method in the notebook.</span><span>8</span></div>
@@ -184,18 +190,18 @@
     <div class="card" style="flex:1">
       <b style="font-size:26px">Transport carbon goes up (+33%)</b>
       <p>Medicines are light, so avoided waste carries little CO₂e. Courier runs add kilometres.</p>
-      <ul><li>Consolidated "bridge runs" every 3 days already cut trips by more than half</li><li>Next: ride on existing distributor routes, e-motorbike dispatch</li><li>Replacement-manufacturing emissions not yet counted</li></ul>
+      <ul><li>Transfers already consolidated into "bridge runs" every 3 days</li><li>Next: ride on existing distributor routes, e-motorbike dispatch</li><li>Replacement-manufacturing emissions not yet counted</li></ul>
     </div>
     <div class="card" style="flex:1">
       <b style="font-size:26px">How protective should donors be?</b>
       <table style="margin-top:10px"><tr><th>Donor reserve</th><th style="text-align:right">Stockouts avoided</th><th style="text-align:right">Transfers</th></tr>
-        <tr><td>14 days</td><td class="n">47%</td><td class="n">356</td></tr>
-        <tr><td>30 days (default)</td><td class="n">30%</td><td class="n">229</td></tr>
-        <tr><td>60 days</td><td class="n">13%</td><td class="n">107</td></tr></table>
+        <tr><td>14 days</td><td class="n">52%</td><td class="n">494</td></tr>
+        <tr><td>30 days (default)</td><td class="n">33%</td><td class="n">275</td></tr>
+        <tr><td>60 days</td><td class="n">10%</td><td class="n">133</td></tr></table>
       <p style="font-size:20px">We default conservatively, so donors never take on risk. Facilities can tune it per item.</p>
     </div>
   </div>
-  <div class="foot"><span>Demand-forecast backtest: 28-day mean 7.0% WAPE · recency-weighted 7.3% · naive 18.0%</span><span>9</span></div>
+  <div class="foot"><span>Demand-forecast backtest: 28-day mean 6.8% WAPE · recency-weighted 7.0% · naive 17.2%</span><span>9</span></div>
 </section>
 
 <!-- 10 Tech -->
@@ -205,8 +211,8 @@
   <div class="row">
     <div class="col" style="flex:1">
       <div class="card"><b style="font-size:23px">Stack</b><p style="margin:6px 0 0">FastAPI · SQLAlchemy (SQLite/Postgres) · React + TypeScript · Leaflet · Recharts · Claude Haiku 5.5 via OpenRouter · one Docker image</p></div>
-      <div class="card"><b style="font-size:23px">Proven end to end</b><p style="margin:6px 0 0">18 API tests + a scripted browser run of the full story: request → approve → cold-chain dispatch → offline receipt → sync → reconcile</p></div>
-      <div class="card"><b style="font-size:23px">Open data & method</b><p style="margin:6px 0 0">Dataset (13k events), executed notebook: EDA, forecast backtest, replay, robustness, sensitivity</p></div>
+      <div class="card"><b style="font-size:23px">Proven end to end</b><p style="margin:6px 0 0">20 API tests + a scripted browser run of the full story: request → approve → cold-chain dispatch → offline receipt → sync → reconcile</p></div>
+      <div class="card"><b style="font-size:23px">Open data & method</b><p style="margin:6px 0 0">Dataset (15.7k events), executed notebook: EDA, forecast backtest, replay, robustness, sensitivity</p></div>
     </div>
     <img class="shot" style="width:46%;align-self:flex-start" src="../screenshots/07-store.png">
   </div>
@@ -218,12 +224,12 @@
   <div class="kicker">Impact & scalability</div>
   <h2>Start with one LGA. Grow along existing networks.</h2>
   <div class="row">
-    <div class="card" style="flex:1"><b style="font-size:24px">Who pays</b><ul><li>State Ministries of Health / Central Medical Stores: network licence</li><li>Development partners: pilots and supply-chain programmes</li><li>Private facilities: subscription plus cost-recovery on transfers</li></ul></div>
+    <div class="card" style="flex:1"><b style="font-size:24px">Who pays</b><ul><li>State drug-management agencies and Central Medical Stores: network licence (Lagos announced an Essential Medicines Agency in 2024 to end stockouts)</li><li>Development partners: pilots and supply-chain programmes</li><li>Private facilities: subscription plus cost-recovery on transfers</li></ul></div>
     <div class="card" style="flex:1"><b style="font-size:24px">Why it scales</b><ul><li>Low-cost entry: WhatsApp and a phone camera, offline-first</li><li>Each new facility adds donors and recipients, so value grows with the network</li><li>Same engine fits consumables, equipment lending, and other states</li></ul></div>
   </div>
   <div class="card" style="margin-top:26px"><b style="font-size:24px">Rollout</b>
     <p style="margin:6px 0 0">① Validate workflows with pharmacists and storekeepers → ② pilot 3–5 facilities, calibrate on real data → ③ WhatsApp Business channel + State dashboard → ④ settlement for private ↔ public transfers</p></div>
-  <div class="foot"><span>Recommends, never auto-transfers: licensed people approve; NAFDAC & institutional rules apply</span><span>11</span></div>
+  <div class="foot"><span>Prior art: Zambia eLMIS transfer analytics, Uganda redistribution guidelines. We add public–private sharing and paper-to-ledger capture. Licensed people approve.</span><span>11</span></div>
 </section>
 
 <!-- 12 Close -->
@@ -231,8 +237,8 @@
   <div class="kicker">StockBridge</div>
   <h1 style="color:#fff;max-width:1300px;margin-top:auto">Medicine that would have been waste reaches the patient who needed it.</h1>
   <div class="row" style="margin-top:48px">
-    <div class="card" style="flex:1"><div class="big">−88%</div><div class="lbl">expired value</div></div>
-    <div class="card" style="flex:1"><div class="big">−26%</div><div class="lbl">stockout days</div></div>
+    <div class="card" style="flex:1"><div class="big">−73%</div><div class="lbl">expired value</div></div>
+    <div class="card" style="flex:1"><div class="big">−29%</div><div class="lbl">stockout days</div></div>
     <div class="card" style="flex:1"><div class="big">0</div><div class="lbl">unbalanced ledger events</div></div>
   </div>
   <p style="margin-top:40px;font-size:24px">Our ask: introductions to a hospital pharmacy and a State Central Medical Store to validate and pilot.</p>

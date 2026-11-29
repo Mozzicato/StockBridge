@@ -12,7 +12,7 @@ from sqlalchemy import insert
 from .db import Base, SessionLocal, engine
 from .ledger import today
 from .models import (Batch, Event, ExpectedReceipt, Facility, Posting, Resource, StockCount, UnmetRequest)
-from .reference_data import DEPARTMENTS, FACILITIES, PHC_ITEMS, RESOURCES, SCENARIOS
+from .reference_data import DEPARTMENTS, FACILITIES, PCN_LAPSED, PHC_ITEMS, RESOURCES, SCENARIOS
 
 HISTORY_DAYS = 90
 
@@ -33,11 +33,14 @@ def seed(seed_value: int = 7) -> dict:
     t = today()
     db = SessionLocal()
 
-    for fid, name, kind, area, lat, lon, cc, _ in FACILITIES:
-        db.add(Facility(id=fid, name=name, kind=kind, area=area, lat=lat, lon=lon, cold_chain=cc, verified=True))
-    for rid, name, cat, unit, cost, cc, wkg, crit, lead, _, kw in RESOURCES:
+    for i, (fid, name, kind, area, lat, lon, cc, _) in enumerate(FACILITIES):
+        valid = t - timedelta(days=30) if fid in PCN_LAPSED else t + timedelta(days=pyr.randint(120, 700))
+        db.add(Facility(id=fid, name=name, kind=kind, area=area, lat=lat, lon=lon, cold_chain=cc, verified=True,
+                        pcn_reg_no=f"PCN/LA/{'PHC' if kind == 'phc' else 'HP'}/{4100 + i}", pcn_valid_until=valid))
+    for rid, name, cat, unit, cost, cc, wkg, crit, lead, _, kw, ctrl in RESOURCES:
         db.add(Resource(id=rid, name=name, category=cat, unit=unit, unit_cost_ngn=cost, cold_chain=cc,
-                        waste_kg_per_unit=wkg, equivalence_group=rid, critical=crit, lead_time_days=lead, keywords=kw))
+                        waste_kg_per_unit=wkg, equivalence_group=rid, critical=crit, lead_time_days=lead, keywords=kw,
+                        controlled=ctrl))
     db.commit()
 
     events, postings, counts, unmet, expected = [], [], [], [], []
@@ -66,7 +69,7 @@ def seed(seed_value: int = 7) -> dict:
                              "bucket": dst, "qty": q, "occurred_at": when})
 
     for fid, _, kind, _, _, _, _, scale in FACILITIES:
-        for rid, _, _, _, _, _, _, _, lead, base, _ in RESOURCES:
+        for rid, _, _, _, _, _, _, _, lead, base, _, _ in RESOURCES:
             if not carries(kind, rid):
                 continue
             sc = SCENARIOS.get((fid, rid), {})
@@ -98,9 +101,9 @@ def seed(seed_value: int = 7) -> dict:
 
             # Today's on-hand lots
             lots = list(sc.get("lots", []))
-            # magnesium sulphate is short network-wide (scenario 7); everything else is randomly stocked
+            # malaria RDTs are short network-wide (scenario 7); everything else is randomly stocked
             # (others hold 22-30 days: "watch", and below the 37-day donor reserve, so nobody can share)
-            dos = sc.get("dos", pyr.uniform(22, 30) if rid == "MGS" else pyr.uniform(18, 55))
+            dos = sc.get("dos", pyr.uniform(22, 30) if rid == "RDT" else pyr.uniform(18, 55))
             if dos > 0:
                 lots.append((max(1, int(round(dos * lam))), pyr.randint(150, 540)))
             final_qty = 0

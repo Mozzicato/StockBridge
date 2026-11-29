@@ -90,9 +90,11 @@ def meta(db: Session = Depends(get_db)):
     res = db.scalars(select(Resource)).all()
     return {
         "facilities": [{"id": f.id, "name": f.name, "kind": f.kind, "area": f.area, "lat": f.lat, "lon": f.lon,
-                        "cold_chain": f.cold_chain} for f in fac],
+                        "cold_chain": f.cold_chain, "pcn_reg_no": f.pcn_reg_no,
+                        "pcn_valid_until": f.pcn_valid_until.isoformat() if f.pcn_valid_until else None} for f in fac],
         "resources": [{"id": r.id, "name": r.name, "unit": r.unit, "category": r.category,
-                       "cold_chain": r.cold_chain, "unit_cost_ngn": r.unit_cost_ngn, "critical": r.critical}
+                       "cold_chain": r.cold_chain, "unit_cost_ngn": r.unit_cost_ngn, "critical": r.critical,
+                       "controlled": r.controlled}
                       for r in res],
         "roles": sorted(ROLES), "ai": capture.ai_available(),
         "config": {"protection_days": C.PROTECTION_DAYS, "safety_days": C.SAFETY_DAYS,

@@ -88,8 +88,21 @@ def test_expiry_rescue_ranked_first(client):
 
 
 def test_network_cannot_fulfil_escalates(client):
-    m = _match(client, "IKJ", "MGS")
+    m = _match(client, "IKJ", "RDT")
     assert m["eligible"] == [] and m["escalation"]["uncovered_qty"] > 0
+
+
+def test_lapsed_pharmacy_licence_rejected(client):
+    epe = next(c for c in _match(client)["rejected"] if c["facility_id"] == "EPE")
+    assert epe["failed_check"] == "Licensed premises"
+
+
+def test_controlled_medicine_never_matched_or_transferred(client):
+    m = _match(client, "SUR", "PTH")
+    assert m["eligible"] == [] and m["escalation"]["controlled"]
+    r = client.post("/api/transfers", headers=SK_SUR,
+                    json={"recipient_id": "SUR", "donor_id": "IKJ", "resource_id": "PTH", "qty": 5})
+    assert r.status_code == 400
 
 
 def test_expired_batch_never_usable(client):

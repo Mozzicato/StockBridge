@@ -1,13 +1,13 @@
-id,name,kind,area,lat,lon,cold_chain,verified,share_policy
-SUR,Surulere Maternity Hospital,public,Surulere,6.5,3.35,True,True,bands
-YAB,Yaba Mainland Medical Centre,private,Yaba,6.5095,3.3711,True,True,bands
-IKJ,Ikeja Central Hospital,public,Ikeja,6.6018,3.3515,True,True,bands
-IKD,Ikorodu District Hospital,public,Ikorodu,6.6194,3.5105,True,True,bands
-AJE,Ajegunle Primary Health Centre,phc,Ajegunle,6.458,3.324,False,True,bands
-LEK,Lekki Specialist Clinic,private,Lekki,6.4474,3.4723,True,True,bands
-VIC,Victoria Island Medical,private,Victoria Island,6.4281,3.4219,True,True,bands
-OSH,Oshodi Community Hospital,public,Oshodi,6.555,3.343,True,True,bands
-APA,Apapa Port Health Clinic,private,Apapa,6.4489,3.359,True,True,bands
-MUS,Mushin Primary Health Centre,phc,Mushin,6.53,3.355,True,True,bands
-AGE,Agege General Hospital,public,Agege,6.618,3.3209,True,True,bands
-EPE,Epe Primary Health Centre,phc,Epe,6.5841,3.9834,False,True,bands
+id,name,kind,area,lat,lon,cold_chain,verified,share_policy,pcn_reg_no,pcn_valid_until
+SUR,Surulere Maternity Hospital,public,Surulere,6.5,3.35,True,True,bands,PCN/LA/HP/4100,2028-02-23
+YAB,Yaba Mainland Medical Centre,private,Yaba,6.5095,3.3711,True,True,bands,PCN/LA/HP/4101,2027-08-30
+IKJ,Ikeja Central Hospital,public,Ikeja,6.6018,3.3515,True,True,bands,PCN/LA/HP/4102,2028-05-06
+IKD,Ikorodu District Hospital,public,Ikorodu,6.6194,3.5105,True,True,bands,PCN/LA/HP/4103,2027-05-17
+AJE,Ajegunle Primary Health Centre,phc,Ajegunle,6.458,3.324,False,True,bands,PCN/LA/PHC/4104,2027-06-11
+LEK,Lekki Specialist Clinic,private,Lekki,6.4474,3.4723,True,True,bands,PCN/LA/HP/4105,2028-09-27
+VIC,Victoria Island Medical,private,Victoria Island,6.4281,3.4219,True,True,bands,PCN/LA/HP/4106,2027-07-03
+OSH,Oshodi Community Hospital,public,Oshodi,6.555,3.343,True,True,bands,PCN/LA/HP/4107,2028-04-06
+APA,Apapa Port Health Clinic,private,Apapa,6.4489,3.359,True,True,bands,PCN/LA/HP/4108,2027-05-27
+MUS,Mushin Primary Health Centre,phc,Mushin,6.53,3.355,True,True,bands,PCN/LA/PHC/4109,2028-08-29
+AGE,Agege General Hospital,public,Agege,6.618,3.3209,True,True,bands,PCN/LA/HP/4110,2027-11-03
+EPE,Epe Primary Health Centre,phc,Epe,6.5841,3.9834,False,True,bands,PCN/LA/PHC/4111,2026-10-30

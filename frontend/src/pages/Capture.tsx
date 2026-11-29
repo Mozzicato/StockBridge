@@ -5,7 +5,7 @@ import { Empty } from "../ui";
 
 type Msg = { from: "me" | "bot"; text?: string; img?: string; at: string };
 const SAMPLES = [
-  "Gave labour ward 20 oxy amp this morning. Maternity ask for mag sulphate 10 but we no get.",
+  "Gave labour ward 20 oxy amp this morning. OPD ask for malaria test kit 10 but we no get.",
   "We don collect 3 cartons coartem from supplier, 40 packs each, batch AL2291 exp 2027-03-31",
   "2 bags normal saline burst for store. Count of gloves na 6 boxes remain.",
 ];

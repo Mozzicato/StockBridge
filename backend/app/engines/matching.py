@@ -8,6 +8,7 @@ Only then are eligible donors ranked by a transparent weighted score. A high sco
 never override a failed safety check.
 """
 import math
+from datetime import date
 
 from . import config as C
 
@@ -38,6 +39,19 @@ def find_matches(snap: dict, recipient_id: str, resource_id: str, qty: int | Non
     rate_r = rec["daily_demand"] if rec else 0.0
     need = qty or (rec["shortfall"] if rec and rec["shortfall"] else max(1, math.ceil(rate_r * 14)))
     group = [rid for rid, r in resources.items() if r.equivalence_group == res.equivalence_group]
+    if res.controlled:
+        return {
+            "recipient": {"facility_id": recipient_id, "facility": rec_fac.name, "lat": rec_fac.lat, "lon": rec_fac.lon,
+                          "status": rec["status"] if rec else "unknown", "daily_demand": rate_r,
+                          "days_of_stock": rec["days_of_stock"] if rec else None, "usable": rec["usable"] if rec else 0},
+            "resource": {"id": res.id, "name": res.name, "unit": res.unit, "cold_chain": res.cold_chain, "controlled": True},
+            "need": need, "eligible": [], "rejected": [], "plan": [], "covered": 0,
+            "escalation": {"uncovered_qty": need, "network_shortfall": need, "facilities_affected": [rec_fac.name],
+                           "controlled": True,
+                           "message": (f"{res.name} is a NAFDAC-controlled medicine. StockBridge never matches controlled "
+                                       "medicines between facilities: order through the licensed supply channel and "
+                                       "follow the Controlled Medicines Regulations.")},
+        }
 
     eligible, rejected = [], []
     for fid, f in facilities.items():
@@ -53,7 +67,11 @@ def find_matches(snap: dict, recipient_id: str, resource_id: str, qty: int | Non
             def check(name, ok, detail, severity="block"):
                 checks.append({"name": name, "passed": bool(ok), "detail": detail, "severity": severity})
 
-            check("Verified facility", f.verified, "Network-verified facility" if f.verified else "Facility not yet verified")
+            lic_ok = f.verified and f.pcn_valid_until is not None and f.pcn_valid_until >= date.today()
+            check("Licensed premises", lic_ok,
+                  f"PCN premises registration {f.pcn_reg_no} valid to {f.pcn_valid_until}" if lic_ok else
+                  f"PCN premises registration {f.pcn_reg_no} lapsed on {f.pcn_valid_until}: cannot supply"
+                  if f.pcn_valid_until else "Facility not yet verified")
             check("Usable stock", d["usable"] > 0,
                   f"{d['transferable_band']} units shareable" if d["usable"] > 0 else "Only expired stock on shelf")
             check("Donor keeps its reserve", d["transferable"] > 0,
@@ -146,7 +164,7 @@ def find_matches(snap: dict, recipient_id: str, resource_id: str, qty: int | Non
                       "status": rec["status"] if rec else "unknown", "daily_demand": rate_r,
                       "days_of_stock": rec["days_of_stock"] if rec else None,
                       "usable": rec["usable"] if rec else 0},
-        "resource": {"id": res.id, "name": res.name, "unit": res.unit, "cold_chain": res.cold_chain},
+        "resource": {"id": res.id, "name": res.name, "unit": res.unit, "cold_chain": res.cold_chain, "controlled": False},
         "need": need, "eligible": eligible, "rejected": rejected, "plan": plan,
         "covered": need - max(remaining, 0), "escalation": escalation,
     }
