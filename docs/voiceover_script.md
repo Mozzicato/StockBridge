@@ -20,3 +20,7 @@ Read at a calm, steady pace, about 135 words a minute (about 260 words in total)
 - Record it as one take if you can. If you stumble, pause, then restart that block; you can trim the mistake afterwards.
 - Save it as `.m4a`, `.mp3` or `.wav`, keep it under 2:00, and leave about a second of silence at the start.
 - To add it to the video: `python scripts/add_voiceover.py path/to/voice.m4a`. This writes `docs/StockBridge_demo_voiced.mp4`. If your voice starts too early or too late, add an offset in seconds, for example `0.5` or `-0.5`.
+
+## AI narration
+
+The submitted video uses a generated Nigerian English male voice (Microsoft neural TTS, `en-NG-AbeoNeural`). To regenerate: `python scripts/make_voiceover.py`, then `python scripts/record_demo.py`, then `python scripts/add_voiceover.py docs/voiceover_ai.m4a`.
