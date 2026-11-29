@@ -6,3 +6,7 @@
 frontend/dist
 docs/screenshots
 .git
+docs
+notebooks
+data
+scripts
