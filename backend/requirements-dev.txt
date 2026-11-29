@@ -1,0 +1,8 @@
+-r requirements.txt
+pandas
+matplotlib
+nbformat
+nbclient
+ipykernel
+pillow
+playwright

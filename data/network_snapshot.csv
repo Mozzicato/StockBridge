@@ -1,0 +1,112 @@
+facility_id,facility,resource_id,resource,unit,category,cold_chain,usable,reserved,in_transit_out,inbound,expired_on_shelf,daily_demand,unmet_28d,days_of_stock,stockout_date,replenish_days,expected_qty,status,shortfall,surplus,expiry_at_risk,expiry_at_risk_value,first_risk_expiry,transferable,transferable_band,confidence,last_counted,days_since_count
+LEK,Lekki Specialist Clinic,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,1033,0,0,0,0,50.82,0,20.3,2026-12-18,14,0,watch,35,0,0,0,,0,none,0.726,2026-11-25T16:08:00,3.2
+AGE,Agege General Hospital,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,1212,0,0,0,0,24.94,0,48.6,2027-01-15,10,0,normal,0,289,0,0,,289,200+,0.725,2026-11-25T16:03:00,3.2
+LEK,Lekki Specialist Clinic,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,319,0,0,0,0,8.24,0,38.7,2027-01-05,14,0,normal,0,14,0,0,,14,1-50,0.596,2026-11-23T16:20:00,5.2
+SUR,Surulere Maternity Hospital,SYR,Syringes 5 ml (box of 100),box,consumable,False,112,0,0,0,0,4.25,0,26.4,2026-12-24,7,0,normal,0,0,0,0,,0,none,0.886,2026-11-27T16:38:00,1.2
+AGE,Agege General Hospital,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,10,0,0,0,0,2.94,0,3.4,2026-12-01,18,98,critical,64,0,0,0,,0,none,0.804,2026-11-26T16:57:00,2.2
+MUS,Mushin Primary Health Centre,GLV,Examination gloves (box of 100),box,consumable,False,65,0,0,0,0,1.13,0,57.7,2027-01-24,7,0,normal,0,23,0,0,,23,1-50,0.978,2026-11-28T16:35:00,0.2
+IKD,Ikorodu District Hospital,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,446,0,0,0,0,14.61,0,30.5,2026-12-28,12,484,normal,0,0,0,0,,0,none,0.801,2026-11-26T16:14:00,2.2
+EPE,Epe Primary Health Centre,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,75,0,0,0,0,4.46,0,16.8,2026-12-14,14,0,watch,19,0,0,0,,0,none,0.657,2026-11-24T16:12:00,4.2
+EPE,Epe Primary Health Centre,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,149,0,0,0,0,3.67,0,40.6,2027-01-07,3,100,normal,0,13,0,0,,13,1-50,0.658,2026-11-24T16:16:00,4.2
+IKJ,Ikeja Central Hospital,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,5401,0,0,0,0,170.13,0,31.7,2026-12-29,14,0,normal,0,0,0,0,,0,none,0.978,2026-11-28T16:29:00,0.2
+YAB,Yaba Mainland Medical Centre,GLV,Examination gloves (box of 100),box,consumable,False,147,0,0,0,0,2.57,0,57.2,2027-01-24,7,82,normal,0,51,0,0,,51,51-200,0.726,2026-11-25T16:12:00,3.2
+APA,Apapa Port Health Clinic,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,2642,0,0,0,0,55.87,0,47.3,2027-01-14,14,0,normal,0,574,0,0,,574,200+,0.725,2026-11-25T16:05:00,3.2
+IKD,Ikorodu District Hospital,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,2728,0,0,0,0,89.76,0,30.4,2026-12-28,7,2727,normal,0,0,0,0,,0,none,0.978,2026-11-28T16:35:00,0.2
+VIC,Victoria Island Medical,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,233,0,0,0,0,4.72,0,49.4,2027-01-16,10,0,normal,0,58,0,0,,58,51-200,0.886,2026-11-27T16:29:00,1.2
+IKJ,Ikeja Central Hospital,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,554,0,0,0,0,23.5,0,23.6,2026-12-21,11,716,normal,0,0,0,0,,0,none,0.803,2026-11-26T16:33:00,2.2
+AGE,Agege General Hospital,GLV,Examination gloves (box of 100),box,consumable,False,258,0,0,0,0,4.4,0,58.7,2027-01-25,7,0,normal,0,95,0,0,,95,51-200,0.801,2026-11-26T16:05:00,2.2
+SUR,Surulere Maternity Hospital,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,488,0,0,0,0,12.31,0,39.6,2027-01-06,14,0,normal,0,32,0,0,,32,1-50,0.726,2026-11-25T16:12:00,3.2
+SUR,Surulere Maternity Hospital,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,497,0,0,0,0,12.76,0,39.0,2027-01-05,12,349,normal,0,24,0,0,,24,1-50,0.725,2026-11-25T16:03:00,3.2
+MUS,Mushin Primary Health Centre,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,720,0,0,0,0,36.42,0,19.8,2026-12-17,14,0,watch,45,0,0,0,,0,none,0.802,2026-11-26T16:17:00,2.2
+VIC,Victoria Island Medical,ORS,Oral rehydration salts sachet,sachet,medicine,False,240,0,0,0,0,10.03,0,23.9,2026-12-21,14,0,normal,0,0,0,0,,0,none,0.979,2026-11-28T16:39:00,0.2
+APA,Apapa Port Health Clinic,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,261,0,0,0,0,6.16,0,42.4,2027-01-09,14,0,normal,0,33,0,0,,33,1-50,0.597,2026-11-23T16:48:00,5.2
+IKD,Ikorodu District Hospital,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,734,0,0,0,0,16.83,0,43.6,2027-01-10,14,0,normal,0,111,0,0,,111,51-200,0.726,2026-11-25T16:19:00,3.2
+YAB,Yaba Mainland Medical Centre,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,3481,0,0,0,0,75.56,0,46.1,2027-01-13,3,2321,normal,0,685,0,0,,685,200+,0.596,2026-11-23T16:26:00,5.2
+LEK,Lekki Specialist Clinic,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,268,0,0,0,0,6.98,0,38.4,2027-01-05,10,0,normal,0,9,0,0,,9,1-50,0.803,2026-11-26T16:39:00,2.2
+OSH,Oshodi Community Hospital,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,617,0,0,0,0,20.47,0,30.1,2026-12-28,7,543,normal,0,0,0,0,,0,none,0.596,2026-11-23T16:37:00,5.2
+MUS,Mushin Primary Health Centre,SYR,Syringes 5 ml (box of 100),box,consumable,False,24,0,0,0,0,0.99,0,24.4,2026-12-22,5,29,normal,0,0,0,0,,0,none,0.657,2026-11-24T16:04:00,4.2
+YAB,Yaba Mainland Medical Centre,SYR,Syringes 5 ml (box of 100),box,consumable,False,70,0,0,0,0,1.92,0,36.5,2027-01-03,7,0,normal,0,0,0,0,,0,none,0.596,2026-11-23T16:18:00,5.2
+AGE,Agege General Hospital,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,5534,0,0,0,0,131.91,0,42.0,2027-01-08,14,0,normal,0,653,0,0,,653,200+,0.596,2026-11-23T16:16:00,5.2
+IKJ,Ikeja Central Hospital,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,326,0,0,0,0,16.57,0,19.7,2026-12-17,8,488,normal,0,0,0,0,,0,none,0.886,2026-11-27T16:29:00,1.2
+SUR,Surulere Maternity Hospital,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,4146,0,0,0,0,115.35,0,35.9,2027-01-02,14,0,normal,0,0,0,0,,0,none,0.597,2026-11-23T16:52:00,5.2
+AGE,Agege General Hospital,SYR,Syringes 5 ml (box of 100),box,consumable,False,79,0,0,0,0,2.98,0,26.5,2026-12-24,7,0,normal,0,0,0,0,,0,none,0.596,2026-11-23T16:31:00,5.2
+APA,Apapa Port Health Clinic,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,386,0,0,0,0,5.15,0,75.0,2027-02-10,10,0,normal,0,195,0,0,,195,51-200,0.135,2026-11-08T16:05:00,20.2
+IKD,Ikorodu District Hospital,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,815,0,0,0,0,9.59,0,84.9,2027-02-20,4,326,normal,0,460,0,0,,460,200+,0.885,2026-11-27T16:20:00,1.2
+IKJ,Ikeja Central Hospital,ORS,Oral rehydration salts sachet,sachet,medicine,False,1160,0,0,0,0,24.73,0,46.9,2027-01-13,4,706,normal,0,244,0,0,,244,200+,0.803,2026-11-26T16:47:00,2.2
+APA,Apapa Port Health Clinic,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,261,0,0,0,0,6.13,0,42.6,2027-01-09,13,182,normal,0,34,0,0,,34,1-50,0.802,2026-11-26T16:25:00,2.2
+MUS,Mushin Primary Health Centre,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,15,0,0,0,0,4.52,0,3.3,2026-12-01,12,150,critical,71,0,0,0,,0,none,0.979,2026-11-28T16:37:00,0.2
+MUS,Mushin Primary Health Centre,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,187,0,0,0,0,3.62,0,51.7,2027-01-18,3,116,normal,0,53,0,0,,53,51-200,0.659,2026-11-24T16:39:00,4.2
+YAB,Yaba Mainland Medical Centre,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,549,0,0,0,0,10.05,0,54.6,2027-01-21,14,0,normal,0,177,0,0,,177,51-200,0.977,2026-11-28T16:09:00,0.2
+YAB,Yaba Mainland Medical Centre,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,186,0,0,0,0,6.51,0,28.6,2026-12-26,14,0,normal,0,0,0,0,,0,none,0.801,2026-11-26T16:00:00,2.2
+OSH,Oshodi Community Hospital,GLV,Examination gloves (box of 100),box,consumable,False,8,0,0,0,0,4.23,0,1.9,2026-11-29,9,122,critical,60,0,0,0,,0,none,0.979,2026-11-28T16:45:00,0.2
+APA,Apapa Port Health Clinic,ORS,Oral rehydration salts sachet,sachet,medicine,False,265,0,0,0,0,6.77,0,39.1,2027-01-06,14,0,normal,0,14,0,0,,14,1-50,0.888,2026-11-27T16:59:00,1.2
+MUS,Mushin Primary Health Centre,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,179,0,0,0,0,4.73,0,37.9,2027-01-04,10,0,normal,0,4,0,0,,4,1-50,0.658,2026-11-24T16:33:00,4.2
+SUR,Surulere Maternity Hospital,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,846,0,0,0,0,17.32,0,48.8,2027-01-15,14,0,normal,0,205,0,0,,205,200+,0.887,2026-11-27T16:43:00,1.2
+YAB,Yaba Mainland Medical Centre,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,330,0,0,0,0,2.33,0,141.7,2027-04-18,9,86,normal,0,243,179,80550,2026-12-24,243,200+,0.885,2026-11-27T16:17:00,1.2
+AJE,Ajegunle Primary Health Centre,GLV,Examination gloves (box of 100),box,consumable,False,44,0,0,0,0,1.22,0,36.2,2027-01-03,7,0,normal,0,0,0,0,,0,none,0.885,2026-11-27T16:17:00,1.2
+EPE,Epe Primary Health Centre,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,125,0,0,0,0,4.18,0,29.9,2026-12-27,9,115,normal,0,0,0,0,,0,none,0.728,2026-11-25T16:49:00,3.2
+AGE,Agege General Hospital,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,333,0,0,0,0,8.41,0,39.6,2027-01-06,4,254,normal,0,21,0,0,,21,1-50,0.658,2026-11-24T16:21:00,4.2
+AGE,Agege General Hospital,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,401,0,0,0,0,13.77,0,29.1,2026-12-27,14,0,normal,0,0,0,0,,0,none,0.801,2026-11-26T16:12:00,2.2
+AGE,Agege General Hospital,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,725,0,0,0,0,13.76,0,52.7,2027-01-19,4,420,normal,0,215,0,0,,215,200+,0.595,2026-11-23T16:07:00,5.2
+EPE,Epe Primary Health Centre,ORS,Oral rehydration salts sachet,sachet,medicine,False,224,0,0,0,0,5.13,0,43.6,2027-01-10,14,0,normal,0,34,0,0,,34,1-50,0.802,2026-11-26T16:20:00,2.2
+SUR,Surulere Maternity Hospital,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,28,0,0,0,0,11.09,0,2.5,2026-11-30,7,334,critical,128,0,0,0,,0,none,0.98,2026-11-28T16:59:00,0.2
+AJE,Ajegunle Primary Health Centre,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,1287,0,0,0,0,38.03,0,33.8,2026-12-31,13,1130,normal,0,0,0,0,,0,none,0.596,2026-11-23T16:20:00,5.2
+OSH,Oshodi Community Hospital,SYR,Syringes 5 ml (box of 100),box,consumable,False,116,0,0,0,0,1.93,0,60.0,2027-01-26,7,0,normal,0,44,0,0,,44,1-50,0.657,2026-11-24T16:06:00,4.2
+SUR,Surulere Maternity Hospital,ORS,Oral rehydration salts sachet,sachet,medicine,False,438,0,0,0,0,21.86,0,20.0,2026-12-18,14,0,watch,22,0,0,0,,0,none,0.979,2026-11-28T16:38:00,0.2
+LEK,Lekki Specialist Clinic,ORS,Oral rehydration salts sachet,sachet,medicine,False,392,0,0,0,0,10.93,0,35.9,2027-01-02,14,0,normal,0,0,0,0,,0,none,0.886,2026-11-27T16:40:00,1.2
+YAB,Yaba Mainland Medical Centre,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,301,0,0,0,0,11.03,0,27.3,2026-12-25,12,307,normal,0,0,0,0,,0,none,0.597,2026-11-23T16:51:00,5.2
+AJE,Ajegunle Primary Health Centre,SYR,Syringes 5 ml (box of 100),box,consumable,False,37,0,0,0,0,1.0,0,37.1,2027-01-04,7,0,normal,0,0,0,0,,0,none,0.726,2026-11-25T16:13:00,3.2
+OSH,Oshodi Community Hospital,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,15,0,0,0,0,3.35,0,4.5,2026-12-02,21,0,critical,79,0,0,0,,0,none,0.801,2026-11-26T16:08:00,2.2
+VIC,Victoria Island Medical,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,324,0,0,0,0,10.71,0,30.2,2026-12-28,10,0,normal,0,0,0,0,,0,none,0.657,2026-11-24T16:13:00,4.2
+VIC,Victoria Island Medical,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,43,0,0,0,0,1.17,0,36.6,2027-01-03,21,0,normal,0,0,0,0,,0,none,0.978,2026-11-28T16:23:00,0.2
+AGE,Agege General Hospital,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,439,0,0,0,0,16.36,0,26.8,2026-12-24,5,477,normal,0,0,0,0,,0,none,0.979,2026-11-28T16:44:00,0.2
+OSH,Oshodi Community Hospital,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,238,0,0,0,0,12.03,0,19.8,2026-12-17,14,353,watch,15,0,0,0,,0,none,0.885,2026-11-27T16:12:00,1.2
+OSH,Oshodi Community Hospital,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,327,0,0,0,0,7.04,0,46.4,2027-01-13,10,219,normal,0,66,0,0,,66,51-200,0.595,2026-11-23T16:04:00,5.2
+LEK,Lekki Specialist Clinic,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,628,0,0,0,0,13.29,0,47.2,2027-01-14,10,0,normal,0,136,0,0,,136,51-200,0.98,2026-11-28T16:54:00,0.2
+AJE,Ajegunle Primary Health Centre,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,243,0,0,0,0,5.91,0,41.1,2027-01-08,14,161,normal,0,24,0,0,,24,1-50,0.979,2026-11-28T16:40:00,0.2
+AJE,Ajegunle Primary Health Centre,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,95,0,0,0,0,2.63,0,36.1,2027-01-03,11,84,normal,0,0,0,0,,0,none,0.802,2026-11-26T16:29:00,2.2
+IKD,Ikorodu District Hospital,ORS,Oral rehydration salts sachet,sachet,medicine,False,678,0,0,0,0,17.99,0,37.7,2027-01-04,11,519,normal,0,12,0,0,,12,1-50,0.979,2026-11-28T16:41:00,0.2
+AJE,Ajegunle Primary Health Centre,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,202,0,0,0,0,3.33,0,60.7,2027-01-27,4,101,normal,0,78,0,0,,78,51-200,0.803,2026-11-26T16:48:00,2.2
+VIC,Victoria Island Medical,GLV,Examination gloves (box of 100),box,consumable,False,193,0,0,0,0,1.98,0,97.4,2027-03-05,6,61,normal,0,119,0,0,,119,51-200,0.886,2026-11-27T16:32:00,1.2
+MUS,Mushin Primary Health Centre,ORS,Oral rehydration salts sachet,sachet,medicine,False,140,0,0,0,0,7.53,0,18.6,2026-12-16,14,0,watch,19,0,0,0,,0,none,0.728,2026-11-25T16:48:00,3.2
+IKJ,Ikeja Central Hospital,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,1434,0,0,0,0,29.03,0,49.4,2027-01-16,9,827,normal,0,359,0,0,,359,200+,0.597,2026-11-23T16:57:00,5.2
+YAB,Yaba Mainland Medical Centre,ORS,Oral rehydration salts sachet,sachet,medicine,False,196,0,0,0,0,9.9,0,19.8,2026-12-17,14,0,watch,12,0,0,0,,0,none,0.597,2026-11-23T16:45:00,5.2
+IKJ,Ikeja Central Hospital,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,7,0,0,0,0,6.46,20,1.1,2026-11-29,18,137,critical,155,0,0,0,,0,none,0.977,2026-11-28T16:17:00,0.2
+OSH,Oshodi Community Hospital,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,4785,0,0,0,0,101.61,0,47.1,2027-01-14,7,2957,normal,0,1025,0,0,,1025,200+,0.725,2026-11-25T16:03:00,3.2
+APA,Apapa Port Health Clinic,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,451,0,0,0,0,8.43,0,53.5,2027-01-20,10,0,normal,0,139,0,0,,139,51-200,0.657,2026-11-24T16:07:00,4.2
+IKD,Ikorodu District Hospital,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,575,0,0,0,0,19.51,0,29.5,2026-12-27,3,609,normal,0,0,0,0,,0,none,0.657,2026-11-24T16:03:00,4.2
+LEK,Lekki Specialist Clinic,GLV,Examination gloves (box of 100),box,consumable,False,100,0,0,0,0,2.52,0,39.8,2027-01-06,7,0,normal,0,6,0,0,,6,1-50,0.804,2026-11-26T16:52:00,2.2
+AGE,Agege General Hospital,ORS,Oral rehydration salts sachet,sachet,medicine,False,721,0,0,0,0,18.5,0,39.0,2027-01-05,14,0,normal,0,36,0,0,,36,1-50,0.804,2026-11-26T16:59:00,2.2
+VIC,Victoria Island Medical,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,2429,0,0,0,0,64.69,0,37.6,2027-01-04,14,0,normal,0,35,0,0,,35,1-50,0.66,2026-11-24T16:59:00,4.2
+OSH,Oshodi Community Hospital,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,295,0,0,0,0,16.74,0,17.6,2026-12-15,14,0,watch,57,0,0,0,,0,none,0.728,2026-11-25T16:58:00,3.2
+IKJ,Ikeja Central Hospital,GLV,Examination gloves (box of 100),box,consumable,False,118,0,0,0,0,5.18,0,22.8,2026-12-20,4,154,normal,0,0,0,0,,0,none,0.801,2026-11-26T16:04:00,2.2
+VIC,Victoria Island Medical,SYR,Syringes 5 ml (box of 100),box,consumable,False,71,0,0,0,0,1.61,0,44.2,2027-01-11,5,52,normal,0,11,0,0,,11,1-50,0.979,2026-11-28T16:47:00,0.2
+APA,Apapa Port Health Clinic,GLV,Examination gloves (box of 100),box,consumable,False,50,0,0,0,0,1.54,0,32.5,2026-12-30,7,0,normal,0,0,0,0,,0,none,0.726,2026-11-25T16:07:00,3.2
+IKD,Ikorodu District Hospital,GLV,Examination gloves (box of 100),box,consumable,False,132,0,0,0,0,3.83,0,34.4,2027-01-01,7,0,normal,0,0,0,0,,0,none,0.801,2026-11-26T16:02:00,2.2
+LEK,Lekki Specialist Clinic,SYR,Syringes 5 ml (box of 100),box,consumable,False,29,0,0,0,0,1.87,0,15.5,2026-12-13,5,46,normal,0,0,0,0,,0,none,0.727,2026-11-25T16:27:00,3.2
+SUR,Surulere Maternity Hospital,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,1078,0,0,0,0,30.12,0,35.8,2027-01-02,5,896,normal,0,0,0,0,,0,none,0.597,2026-11-23T16:47:00,5.2
+OSH,Oshodi Community Hospital,OXY,Oxytocin 10 IU/ml injection,ampoule,medicine,True,405,0,0,0,0,12.03,0,33.7,2026-12-31,7,367,normal,0,0,0,0,,0,none,0.597,2026-11-23T16:49:00,5.2
+VIC,Victoria Island Medical,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,376,0,0,0,0,6.85,0,54.9,2027-01-21,13,207,normal,0,122,0,0,,122,51-200,0.978,2026-11-28T16:26:00,0.2
+VIC,Victoria Island Medical,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,275,0,0,0,0,5.5,0,50.0,2027-01-17,10,163,normal,0,71,0,0,,71,51-200,0.884,2026-11-27T16:06:00,1.2
+SUR,Surulere Maternity Hospital,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,10,0,0,0,0,2.16,0,4.6,2026-12-02,18,77,critical,44,0,0,0,,0,none,0.885,2026-11-27T16:09:00,1.2
+LEK,Lekki Specialist Clinic,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,39,0,0,0,0,1.18,0,33.0,2026-12-31,21,0,normal,0,0,0,0,,0,none,0.976,2026-11-28T16:02:00,0.2
+EPE,Epe Primary Health Centre,GLV,Examination gloves (box of 100),box,consumable,False,51,0,0,0,0,1.08,0,47.2,2027-01-14,7,0,normal,0,11,0,0,,11,1-50,0.977,2026-11-28T16:18:00,0.2
+OSH,Oshodi Community Hospital,ORS,Oral rehydration salts sachet,sachet,medicine,False,685,0,0,0,0,22.31,0,30.7,2026-12-28,14,0,normal,0,0,0,0,,0,none,0.886,2026-11-27T16:38:00,1.2
+IKJ,Ikeja Central Hospital,SYR,Syringes 5 ml (box of 100),box,consumable,False,98,0,0,0,0,4.3,0,22.8,2026-12-20,7,0,normal,0,0,0,0,,0,none,0.803,2026-11-26T16:44:00,2.2
+LEK,Lekki Specialist Clinic,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,340,0,0,0,0,4.27,0,79.7,2027-02-15,14,0,normal,0,182,151,271800,2027-01-02,182,51-200,0.885,2026-11-27T16:12:00,1.2
+LEK,Lekki Specialist Clinic,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,282,0,0,0,0,5.27,0,53.5,2027-01-20,8,175,normal,0,86,0,0,,86,51-200,0.597,2026-11-23T16:43:00,5.2
+AJE,Ajegunle Primary Health Centre,ORS,Oral rehydration salts sachet,sachet,medicine,False,263,0,0,0,0,6.64,0,39.6,2027-01-06,9,191,normal,0,17,0,0,,17,1-50,0.804,2026-11-26T16:52:00,2.2
+APA,Apapa Port Health Clinic,SYR,Syringes 5 ml (box of 100),box,consumable,False,28,0,0,0,0,1.14,0,24.5,2026-12-22,7,0,normal,0,0,0,0,,0,none,0.886,2026-11-27T16:40:00,1.2
+IKD,Ikorodu District Hospital,SYR,Syringes 5 ml (box of 100),box,consumable,False,135,0,0,0,0,3.1,0,43.5,2027-01-10,3,85,normal,0,20,0,0,,20,1-50,0.728,2026-11-25T16:57:00,3.2
+SUR,Surulere Maternity Hospital,GLV,Examination gloves (box of 100),box,consumable,False,84,0,0,0,0,4.68,0,17.9,2026-12-15,4,124,normal,0,0,0,0,,0,none,0.727,2026-11-25T16:32:00,3.2
+EPE,Epe Primary Health Centre,AMX,Amoxicillin 500 mg capsule,capsule,medicine,False,1261,0,0,0,0,36.69,0,34.4,2027-01-01,14,1158,normal,0,0,0,0,,0,none,0.884,2026-11-27T16:06:00,1.2
+APA,Apapa Port Health Clinic,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,29,0,0,0,0,1.35,0,21.5,2026-12-19,21,0,watch,9,0,0,0,,0,none,0.659,2026-11-24T16:58:00,4.2
+IKD,Ikorodu District Hospital,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,75,0,0,0,0,2.69,0,27.8,2026-12-25,21,0,watch,1,0,0,0,,0,none,0.725,2026-11-25T16:04:00,3.2
+IKJ,Ikeja Central Hospital,ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),pack,medicine,False,927,0,0,0,0,18.65,0,49.7,2027-01-16,9,553,normal,0,236,0,0,,236,200+,0.658,2026-11-24T16:17:00,4.2
+IKJ,Ikeja Central Hospital,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,304,0,0,0,0,14.59,0,20.8,2026-12-18,14,0,watch,3,0,0,0,,0,none,0.884,2026-11-27T16:01:00,1.2
+YAB,Yaba Mainland Medical Centre,NSL,Normal saline 0.9% 500 ml,bag,medicine,False,299,0,0,0,0,12.31,0,24.3,2026-12-22,10,0,normal,0,0,0,0,,0,none,0.885,2026-11-27T16:15:00,1.2
+EPE,Epe Primary Health Centre,SYR,Syringes 5 ml (box of 100),box,consumable,False,35,0,0,0,0,0.75,0,46.7,2027-01-13,7,0,normal,0,7,0,0,,7,1-50,0.659,2026-11-24T16:38:00,4.2
+APA,Apapa Port Health Clinic,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,169,0,0,0,0,4.48,0,37.7,2027-01-04,14,0,normal,0,3,0,0,,3,1-50,0.979,2026-11-28T16:37:00,0.2
+IKD,Ikorodu District Hospital,MIS,Misoprostol 200 mcg tablet,tablet,medicine,False,446,0,0,0,0,9.51,0,46.9,2027-01-13,14,0,normal,0,94,0,0,,94,51-200,0.887,2026-11-27T16:48:00,1.2
+YAB,Yaba Mainland Medical Centre,MGS,Magnesium sulphate 50% 10 ml injection,ampoule,medicine,False,12,0,0,0,0,1.94,0,6.2,2026-12-04,18,59,critical,37,0,0,0,,0,none,0.888,2026-11-27T16:57:00,1.2
+VIC,Victoria Island Medical,CEF,Ceftriaxone 1 g injection vial,vial,medicine,False,168,0,0,0,0,7.51,0,22.4,2026-12-20,14,0,normal,0,0,0,0,,0,none,0.884,2026-11-27T16:03:00,1.2

@@ -1,0 +1,11 @@
+id,name,category,unit,unit_cost_ngn,cold_chain,waste_kg_per_unit,equivalence_group,critical,lead_time_days,keywords
+OXY,Oxytocin 10 IU/ml injection,medicine,ampoule,450.0,True,0.008,OXY,True,10,oxytocin pitocin oxy
+MIS,Misoprostol 200 mcg tablet,medicine,tablet,250.0,False,0.002,MIS,True,14,misoprostol cytotec miso
+MGS,Magnesium sulphate 50% 10 ml injection,medicine,ampoule,900.0,False,0.02,MGS,True,21,magnesium sulphate mgso4 mag
+AMX,Amoxicillin 500 mg capsule,medicine,capsule,60.0,False,0.001,AMX,False,14,amoxicillin amoxil amox
+ACT,Artemether/Lumefantrine 20/120 mg (24 tabs),medicine,pack,1800.0,False,0.03,ACT,True,14,artemether lumefantrine coartem act antimalarial
+ORS,Oral rehydration salts sachet,medicine,sachet,150.0,False,0.03,ORS,False,14,ors oral rehydration sachet
+CEF,Ceftriaxone 1 g injection vial,medicine,vial,1200.0,False,0.012,CEF,True,14,ceftriaxone rocephin ceftri
+GLV,Examination gloves (box of 100),consumable,box,6500.0,False,0.6,GLV,False,7,gloves glove examination
+SYR,Syringes 5 ml (box of 100),consumable,box,5000.0,False,0.5,SYR,False,7,syringe syringes 5ml
+NSL,Normal saline 0.9% 500 ml,medicine,bag,1000.0,False,0.55,NSL,False,10,normal saline ns infusion drip

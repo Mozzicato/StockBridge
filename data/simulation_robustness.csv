@@ -1,0 +1,13 @@
+metric,mean,min,max
+stockout_days_avoided,98.3,63.0,141.0
+stockout_days_pct,26.4,18.8,34.9
+unmet_units_avoided,1863.8,1171.0,2727.0
+unmet_pct,28.9,18.2,39.3
+expired_value_saved,339665.0,7800.0,779450.0
+expired_value_pct,88.0,45.2,100.0
+waste_kg_avoided,40.4,1.8,127.1
+waste_pct,83.0,31.3,100.0
+emergency_purchases_avoided,56.1,43.0,70.0
+emergency_spend_saved,7636762.9,5368129.0,8963084.0
+co2e_kg_avoided,-616.6,-853.2,-331.9
+co2e_pct,-33.2,-51.8,-15.5
