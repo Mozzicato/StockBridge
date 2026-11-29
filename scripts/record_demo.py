@@ -1,4 +1,4 @@
-"""Record the 2-minute StockBridge demo video -> docs/StockBridge_demo.mp4 (<10 MB).
+"""Record the 2-minute StockBridge demo video -> docs/StockBridge_demo_silent.mp4 (no sound).
 
 Each scene has a fixed slot (SCENES below) that matches docs/voiceover_script.md. While recording,
 a scene that finishes early is padded; afterwards every scene is re-timed to its exact slot, so a slow
@@ -18,20 +18,20 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.getenv("BASE", "http://localhost:8000")
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "StockBridge_demo.mp4"
+OUT = ROOT / "docs" / "StockBridge_demo_silent.mp4"
 W, H = 1366, 768
 
-# (name, seconds, on-screen caption) - keep in step with docs/voiceover_script.md
+# (name, seconds, on-screen caption) - slots fitted to the recorded voiceover (Stockbridge.m4a, sped up 4%)
 SCENES = [
-    ("intro", 12, "One hospital runs out of a medicine while another nearby lets it expire."),
-    ("problem", 10, "Only about a third of essential medicines are available and in date."),
-    ("overview", 12, "What will run out, what will expire, and the fixes, most urgent first."),
-    ("match", 16, "Safety checks first: licence, reserve, cold chain, expiry, freshness, distance."),
-    ("ruled_out", 6, "Every facility that's ruled out shows exactly why."),
-    ("transfer", 18, "Approve, reserve, confirm the cold box, dispatch. Works offline."),
-    ("capture", 18, "Text an update, even in Pidgin. AI drafts it; a person confirms."),
-    ("impact", 16, "90-day replay, 10 runs: −29% stockout days, −73% expired value, ₦8.8M saved."),
-    ("close", 12, "Medicine that would have been wasted reaches the patient who needs it."),
+    ("intro", 18.59, "One hospital runs out of a medicine while another nearby lets it expire."),
+    ("problem", 8.48, "Only about a third of essential medicines are available and in date."),
+    ("overview", 12.52, "What will run out, what will expire, and the fixes, most urgent first."),
+    ("match", 19.17, "Safety checks first: licence, reserve, cold chain, expiry, freshness, distance."),
+    ("ruled_out", 5.1, "Every facility that's ruled out shows exactly why."),
+    ("transfer", 15.89, "Approve, reserve, confirm the cold box, dispatch. Works offline."),
+    ("capture", 13.58, "Text an update, even in Pidgin. AI drafts it; a person confirms."),
+    ("impact", 13.0, "90-day replay, 10 runs: −29% stockout days, −73% expired value, ₦8.8M saved."),
+    ("close", 13.67, "No medicine wasted. Every patient who needs it gets it."),
 ]
 
 CAPTION_JS = """(t) => {
@@ -78,7 +78,7 @@ def main():
             if left > 0:
                 wait(left)
             marks.append((start, now()))
-            print(f"{name:10s} slot {slot:>2}s  recorded {marks[-1][1] - start:5.1f}s")
+            print(f"{name:10s} slot {slot:>5}s  recorded {marks[-1][1] - start:5.1f}s")
 
         scene(0, lambda: wait(0.1))
         scene(1, lambda: pg.evaluate("window.scrollTo({top: 620, behavior: 'smooth'})"))

@@ -198,4 +198,8 @@ Identity for the demo is passed in headers (`X-Actor`, `X-Role`, `X-Facility`), 
 
 ## Team
 
-*Team name and members: add before submission.*
+**Afrihackers**
+
+- Salaudeen Mubarak
+- Ayinde Wisdom
+- Aliyu Muqodeem

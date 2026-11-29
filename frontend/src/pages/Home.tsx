@@ -126,7 +126,7 @@ export default function Home() {
 
       <footer className="home-foot">
         <div className="brand"><Logo size={22} /><span>StockBridge</span></div>
-        <span>Built for the 10Alytics Global Hackathon 2026 · SDG 12 Responsible Consumption and Production</span>
+        <span>Built by Afrihackers (Salaudeen Mubarak, Ayinde Wisdom, Aliyu Muqodeem) for the 10Alytics Global Hackathon 2026 · SDG 12</span>
         <a href={REPO} target="_blank" rel="noreferrer">Source code</a>
       </footer>
     </div>
