@@ -41,7 +41,7 @@ def main():
           f"afftdn=nf=-25,loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=duration={vlen:.3f},afade=t=out:st={vlen - 0.6:.3f}:d=0.6")
     subprocess.run([shutil.which("ffmpeg"), "-y", "-loglevel", "error", "-i", str(VIDEO), "-i", a.voice,
                     "-filter_complex", f"[1:a]{af}[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(OUT)], check=True)
+                    "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(OUT)], check=True)
     print(f"{OUT} {OUT.stat().st_size / 1e6:.1f} MB")
 
 
